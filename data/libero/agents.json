@@ -161,5 +161,19 @@
       "model": "https://pyrua-coder-api.pku-dagroup.com/",
       "dataset": "https://huggingface.co/datasets/DAGroup-PKU/PyRUA-Coder-1.0-libero"
     }
+  },
+  {
+    "id": "pear-go-27b",
+    "name": "PEAR-Go-27B",
+    "params": "27B",
+    "interface": "json",
+    "description": "Qwen3.8-27B trained with reinforcement learning alone, on short atomic tasks first and then on full tasks. Reasons, then outputs one JSON action per turn.",
+    "notes": "PEAR's evaluation harness and protocol. Two 512 x 512 camera images (agentview, wrist; rotated 180 degrees) and the robot's own state as input; no depth, segmentation or object poses. The model reads the instruction with left and right swapped, to fit the rotated images. Simulator seed 7; 10 settling steps before the first observation, not counted as steps. The last two training stages used the same 50 initial states per task as this evaluation. The evaluation saved every action but neither the simulator's states nor the images: both were recorded afterwards by running the logged actions again, and checked against the logged robot state after every call and the logged outcome. The images are lossy WebP copies.",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.29072",
+      "code": "https://github.com/czg1225/PEAR-Go",
+      "model": "https://huggingface.co/Zigeng/PEAR-Go-27B-LIBERO",
+      "dataset": "https://huggingface.co/datasets/Zigeng/PEAR-Go-27B-LIBERO-rollouts"
+    }
   }
 ]
