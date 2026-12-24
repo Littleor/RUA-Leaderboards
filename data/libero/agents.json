@@ -169,8 +169,8 @@
     "interface": "json",
     "description": "A supervised fine-tuned robot-use agent with one structured action per turn.",
     "links": {
-      "model": "https://huggingface.co/ohmyzx/SmolRUA-Omni-2B-SFT",
-      "dataset": "https://huggingface.co/datasets/ohmyzx/SmolRUA-Omni-2B-SFT-LIBERO"
+      "model": "https://huggingface.co/OpenPhysLab/SmolRUA-Omni-2B-SFT",
+      "dataset": "https://huggingface.co/datasets/OpenPhysLab/SmolRUA-Omni-2B-SFT-LIBERO"
     },
     "notes": "Final SFT step 10674. The standard-LIBERO training manifest includes 1856/2000 evaluation initial states. Uses 512x512 agentview and wrist RGB, robot state and the full episode history. The model outputs one compact integer action per turn, parsed into structured arm and gripper arguments. Ten settling steps are excluded from the control budget. Backend: vLLM with up to 6 active episodes per GPU. Simulator seed: 7. The agent uses vision and text for this benchmark. Three Long rollouts ended with an inference error and count as failures. The full 2,000-sample submission was run after the earlier scheduler incident."
   },
@@ -181,8 +181,8 @@
     "interface": "json",
     "description": "A supervised fine-tuned robot-use agent with one structured action per turn.",
     "links": {
-      "model": "https://huggingface.co/ohmyzx/SmolRUA-VL-2B-SFT",
-      "dataset": "https://huggingface.co/datasets/ohmyzx/SmolRUA-VL-2B-SFT-LIBERO"
+      "model": "https://huggingface.co/OpenPhysLab/SmolRUA-VL-2B-SFT",
+      "dataset": "https://huggingface.co/datasets/OpenPhysLab/SmolRUA-VL-2B-SFT-LIBERO"
     },
     "notes": "Final SFT step 85157. The standard-LIBERO training manifest includes 1774/2000 evaluation initial states. Uses 512x512 agentview and wrist RGB, robot state and the full episode history. The model outputs one fenced JSON action per turn, with a fixed assistant prefix supplied by the harness. Ten settling steps are excluded from the control budget. Backend: Transformers with incremental KV reuse with up to 6 active episodes per GPU. Simulator seed: 7. The 2,000-sample evaluation was sharded across two machines running the same final checkpoint and evaluation protocol."
   }
