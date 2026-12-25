@@ -1,7 +1,7 @@
 <!-- Submitting results? Follow SUBMIT.md first, then fill this in. For any other change, delete all of this and say what it does. -->
 
 - **Agent:** <!-- e.g. TurboRUA-SFT (4B) -->
-- **Benchmark:** <!-- LIBERO or RoboDojo -->
+- **Benchmark:** <!-- LIBERO, RoboDojo or RoboLab-120 -->
 - **Hugging Face dataset:** <!-- public, with the folder's files at its root -->
 
 ### Output of check.py

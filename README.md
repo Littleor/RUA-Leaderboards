@@ -35,7 +35,7 @@ Every agent added has its own entry on the [News page](https://littleor.github.i
 
 ## Results
 
-One table per benchmark: [LIBERO](#libero) and [RoboDojo](#robodojo), which is open for submissions.
+One table per benchmark: [LIBERO](#libero), and [RoboDojo](#robodojo) and [RoboLab-120](#robolab-120), which are open for submissions.
 
 ### LIBERO
 
@@ -76,6 +76,12 @@ Before comparing two agents:
 
 **No results yet.** Online 3D replay is already fully supported for RoboDojo. But our compute is limited, so we are evaluating only some of the released checkpoints ourselves. We would love to have yours: once your results are here, others can look them up, replay them and cite your paper. [How to submit](submission/robodojo/SUBMIT.md)
 
+### RoboLab-120
+
+1,200 samples: 120 tasks × 10 runs. The average is over all samples, as RoboLab reports it; the site also shows the simple, moderate and complex tasks apart.
+
+**No results yet.** Online 3D replay is already fully supported for RoboLab-120. An agent with fewer than 10 runs of each task can be listed too: the board says how many of the 1,200 samples were run. [How to submit](submission/robolab/SUBMIT.md)
+
 ## Data
 
 ```text
@@ -104,6 +110,8 @@ A sample is `<suite>-<task>-<initial state>`. `spatial-00-07` is LIBERO-Spatial,
 
 For RoboDojo, a sample is `<config>-<layout>`: `stack_bowls-07` is layout 7 of `stack_bowls`. [`tasks.csv`](data/robodojo/tasks.csv) has all 54 configs and their dimensions.
 
+For RoboLab-120, a sample is `<task>-<run>`: `BananaInBowlTask-07` is run 7 of `BananaInBowlTask`. [`tasks.csv`](data/robolab/tasks.csv) has all 120 tasks and their difficulty.
+
 ### Score a subset
 
 Pick the samples a paper used and average them. This scores initial states 11–16 of every task:
@@ -129,8 +137,9 @@ Put your run in one folder, upload it to Hugging Face and [open a pull request](
 | [`SUBMIT.md`](SUBMIT.md) | the steps and the files, the same for every benchmark; a coding agent can follow it too |
 | [`submission/libero/SUBMIT.md`](submission/libero/SUBMIT.md) | LIBERO: its samples, its own fields and how to record its states |
 | [`submission/robodojo/SUBMIT.md`](submission/robodojo/SUBMIT.md) | the same for RoboDojo, with the [recorder](submission/robodojo/recorder.py) for its 3D replays |
+| [`submission/robolab/SUBMIT.md`](submission/robolab/SUBMIT.md) | the same for RoboLab-120, with its own [recorder](submission/robolab/recorder.py) |
 | [`check.py`](check.py) | checks the folder you submit, prints its scores and writes the CSV for the pull request |
-| [`example/`](example) | two real samples each of [LIBERO](example/libero) and [RoboDojo](example/robodojo) in the submission format |
+| [`example/`](example) | two real samples each of [LIBERO](example/libero), [RoboDojo](example/robodojo) and [RoboLab-120](example/robolab) in the submission format |
 
 Found a wrong result? [Open an issue](https://github.com/Littleor/RUA-Leaderboards/issues) with the agent and the sample id.
 

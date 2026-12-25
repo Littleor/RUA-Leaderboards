@@ -1,0 +1,2 @@
+{"sample": "BowlStackingLeftOnRightTask-00", "success": false, "score": 0.0, "steps": 300, "turns": 21, "output_tokens": 62557, "end_reason": "time_limit"}
+{"sample": "PickUpBluePitcherTask-00", "success": true, "score": 1.0, "steps": 68, "turns": 6, "output_tokens": 26603, "end_reason": "success"}

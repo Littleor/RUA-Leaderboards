@@ -34,6 +34,31 @@ CONFIGS = {  # config: (dimension, samples, layouts)
     c: (d, 25 if d == "Generalization" else 50, LAYOUTS.get(c, 30 if c.endswith("_random") else 55))
     for d, tasks in DIMENSIONS.items() for t in tasks.split() for c in ([t, f"{t}_random"] if d == "Generalization" else [t])
 }
+# RoboLab-120's tasks by its own difficulty label. Their class names end in "Task".
+DIFFICULTIES = {
+    "Simple": "AnimalsInBin BBQSauceInBin BagelsOnPlate BananaInBowl BananaOnPlate BananaThenRubiksCube BigPumpkinInBin BowlInBin "
+        "BowlStackingLeftOnRight BowlStackingRightOnLeft ButterAboveRaisin CannedFoodInBin ClampInRightBin ClutterPumpkin "
+        "CoffeePotInBin CookingPickPastaTool FoodPacking1Boxes FoodPacking1Cans FoodPacking2Boxes FoodPacking2Cans "
+        "FruitsGreenLimesOnPlate FruitsMoving FruitsMovingOrangeOrLime FruitsOnion FruitsOnionToPlate GrabABagel GrabAFruit "
+        "JugsOnShelf KeyboardOutOfBin LargerObjectRaisinBoxInBin MouseOnKeyboard MoveBananaToBagelPlate MustardAboveRaisin "
+        "MustardInLeftBin MustardInRightBin OneBottleInSquarePail OneBottleOnShelf PhoneOrRemoteInBin PickDrill PickGlasses "
+        "PickOrangeObject PickUpGreenObject PutBowlOnShelfTop RecycleCarton RecycleCartonsOnBox RedDishesInBin RubiksCube "
+        "RubiksCubeAndBanana RubiksCubeOrBanana RubiksCubeThenBanana SauceBottlesCrate SmallPumpkinInBin "
+        "SmallerObjectButterInBin SmartphoneInBin TakeMeasuringSpoonOut ThrowAwayApple ThrowAwaySnacks ToolsPickingDrill "
+        "ToolsPickingHammer ToyInBin WhiteMugsInBin WoodSpatulaToBowl YellowAndWhiteObjectsInBin YogurtInBowl",
+    "Moderate": "AppleAndYogurtInBowl BananasInBinOneMore BananasInBinThreeTotal BananasInCrate BananasOutOfBin ClutterPlastic "
+        "CookingClearPlate DishesInBin FoodPacking3Boxes FoodPacking3Cans FoodPackingByColor FruitsOrangesOnPlate "
+        "HammersInLeftBin MarkerInMug NonHammerToolsInRightBin PickUpBluePitcher PinkSpoonInPot PutMugsOnShelf "
+        "PutTwoMugsOnShelf RecycleCartonsVerticalCrate RedItemsInBin ReorientJug ReorientRedMug ReorientWhiteMugs "
+        "RubiksCubeBehindBowl RubiksCubeInFrontOfBowl RubiksCubeLeftOfBowl RubiksCubeRightOfBowl SpoonInMug Stack3RubiksCube "
+        "StackWhiteMugs StackYellowOnRed TakeMugsOffOfShelf TakeSpatulaOffShelf ToolOrganization ToolOrganizationBoth "
+        "UnstackRubiksCube UtensilsInMug WhiteMugInCenterOfTable",
+    "Complex": "BlackItemsInBin BlockStackingOrderAgnostic BlockStackingSpecifiedOrder BlocksInBin CleanUpToys ClearOrganicObjects "
+        "CondimentsInBin CubesAndBlocksInBin ElectronicsInBin FruitsOnPlate FruitsOnPlate3 GreenSpoonsInPot "
+        "PlasticBottlesInSquarePail ReorientAllMugs RubiksCubesInBin SpoonsInPot ToolsPickingAllHammers",
+}
+RUNS = 10  # of each RoboLab task
+DIFFICULTY = {f"{t}Task": d for d, tasks in DIFFICULTIES.items() for t in tasks.split()}
 ATTEMPTS = 3  # of a RoboDojo sample whose simulator crashed
 REQUIRED = {
     "libero": {
@@ -46,7 +71,13 @@ REQUIRED = {
         "protocol": ("sampling", "trained_on_eval_init_states", "replaced_layouts"),
         "software": ("robodojo", "robodojo_assets", "isaac_sim"),
     },
+    "robolab": {
+        "agent": ("name", "params", "interface"),
+        "protocol": ("runs_per_task", "instruction_type", "sampling", "trained_on_eval_init_states"),
+        "software": ("robolab", "isaac_sim", "isaac_lab"),
+    },
 }
+EXAMPLE = {"libero": "spatial-00-07", "robodojo": "stack_bowls-07", "robolab": "BananaInBowlTask-07"}
 INTERFACES = ("json", "code", "mcp")
 EVALUATION = ("gpus", "hours", "latency", "code", "notes")  # all optional
 SHOW = 5  # examples printed per kind of problem
@@ -108,7 +139,7 @@ def check_evaluation(run):
 
 def check_run(root):
     """Check submission.json. Returns the benchmark, and its protocol as far as the other checks need it: the step limit of each
-    suite for LIBERO ({} if it gives none we can use), the replaced layouts for RoboDojo."""
+    suite for LIBERO ({} if it gives none we can use), the replaced layouts for RoboDojo, the runs of each task for RoboLab."""
     try:
         run = load(f"{root}/submission.json")
     except (OSError, ValueError) as e:
@@ -140,6 +171,8 @@ def check_run(root):
         errors["submission.json: protocol.trained_on_eval_init_states must be true or false"].append(repr(trained))
     if bench == "robodojo":
         return bench, check_replaced(parts["protocol"].get("replaced_layouts"))
+    if bench == "robolab":
+        return bench, check_runs(parts["protocol"])
     limits = parts["protocol"].get("max_steps")
     if limits in (None, "", {}):
         return bench, {}
@@ -162,6 +195,21 @@ def check_replaced(replaced):
         errors['submission.json: protocol.replaced_layouts must be a list of samples, e.g. ["fill_egg_holder-00"], or []'].append(repr(replaced)[:200])
         return set()
     return set(replaced)
+
+
+def check_runs(protocol):
+    kind = protocol.get("instruction_type")
+    if kind not in (None, "", {}, "default"):
+        errors['submission.json: protocol.instruction_type must be "default", RoboLab\'s own wording'].append(repr(kind))
+    runs = protocol.get("runs_per_task")
+    if runs in (None, "", {}):
+        return RUNS  # reported as missing already
+    if not is_step(runs) or not 1 <= runs <= RUNS:
+        errors[f"submission.json: protocol.runs_per_task must be from 1 to {RUNS}"].append(repr(runs))
+        return RUNS
+    if runs < RUNS:
+        warnings[f"part of the benchmark: the board says that {runs * len(DIFFICULTY):,} of {RUNS * len(DIFFICULTY):,} samples were run"].append(f"{runs} of {RUNS} runs of each task")
+    return runs
 
 
 def robodojo_samples(replaced):
@@ -191,13 +239,15 @@ def check_results(root, bench, samples, limits):
         if bench == "robodojo" and is_layout(s) and s not in known:
             errors["results.jsonl: not one of the run's layouts (a spare one only stands in for one in protocol.replaced_layouts)"].append(s)
         elif not isinstance(s, str) or s not in known:
-            errors[f"results.jsonl: unknown sample (expected e.g. {'stack_bowls-07' if bench == 'robodojo' else 'spatial-00-07'})"].append(str(s))
+            errors[f"results.jsonl: unknown sample (expected e.g. {EXAMPLE[bench]})"].append(str(s))
         elif s in rows:
             errors["results.jsonl: sample listed twice"].append(s)
         elif not isinstance(r.get("success"), bool) or not is_step(r.get("steps")):
             errors['results.jsonl: needs "success" (true/false) and "steps" (integer)'].append(s)
-        elif bench == "robodojo" and not (type(r.get("score")) in (int, float) and (r["score"] == 1 if r["success"] else 0 <= r["score"] <= 1)):
-            errors['results.jsonl: needs RoboDojo\'s "score", from 0 to 1, and 1 for a success'].append(f"{s}: {r.get('score')!r}")
+        elif bench != "libero" and not (type(r.get("score")) in (int, float) and (r["score"] == 1 if r["success"] else 0 <= r["score"] <= 1)):
+            errors['results.jsonl: needs the benchmark\'s "score", from 0 to 1, and 1 for a success'].append(f"{s}: {r.get('score')!r}")
+        elif bench == "robolab" and "replay" in r and not is_replay(r["replay"]):
+            errors['results.jsonl: "replay" must be like {"calls_the_same": 12, "success": false}'].append(f"{s}: {r['replay']!r}")
         elif bench == "robodojo" and r.get("attempt") is not None and not (is_step(r["attempt"]) and 1 <= r["attempt"] <= ATTEMPTS):
             errors[f'results.jsonl: "attempt" must be from 1 to {ATTEMPTS}'].append(f"{s}: {r['attempt']!r}")
         else:
@@ -206,6 +256,10 @@ def check_results(root, bench, samples, limits):
             if limit and r["steps"] > limit:
                 errors["results.jsonl: more steps than protocol.max_steps allows"].append(f"{s}: {r['steps']} of {limit}")
     return rows
+
+
+def is_replay(x):
+    return isinstance(x, dict) and is_step(x.get("calls_the_same")) and isinstance(x.get("success"), bool)
 
 
 def objects(x):
@@ -347,6 +401,50 @@ def check_robodojo_states(root, s, r):
         errors["states: cannot be read"].append(f"{s} ({type(e).__name__})")
 
 
+def check_robolab_states(root, s, r):
+    """What recorder.py wrote: everything that moves, and the task's scene, which all its runs share."""
+    steps, task = r["steps"], s.rsplit("-", 1)[0]
+    try:
+        with open(f"{root}/scenes/{task}.usdc", "rb") as f:
+            if f.read(8) != b"PXR-USDC":
+                errors["scenes: not a binary USD file"].append(task)
+    except FileNotFoundError:
+        errors["scenes/<task>.usdc missing"].append(task)
+    except OSError as e:
+        errors["scenes: cannot be read"].append(f"{task} ({type(e).__name__})")
+    try:
+        with np.load(f"{root}/states/{s}.npz") as z:
+            missing = [k for k in ("bodies", "poses", "velocities", "actions", "scores", "task", "ended") if k not in z]
+            if missing:
+                errors["states: array missing (is it recorder.py's file?)"].append(f"{s}: {', '.join(missing)}")
+                return
+            if str(z["task"]) != task:
+                errors["states: recorded in another task"].append(f"{s}: {z['task']}")
+            for k in z.files:
+                x = z[k]
+                if x.dtype.kind == "f" and not np.isfinite(x).all():
+                    errors["states: NaN or infinity"].append(f"{s}: {k}")
+                if k == "poses":
+                    if x.shape != (steps + 1, len(z["bodies"]), 7) or x.dtype != np.float32:
+                        errors["states: poses must be float32, one row per step and one for the start, of 7 numbers per body"].append(
+                            f"{s}: {x.dtype} {x.shape} for {steps} steps, {len(z['bodies'])} bodies")
+                    elif np.abs(np.linalg.norm(x[:, :, 3:], axis=-1) - 1).max(initial=0) > 1e-3:
+                        errors["states: orientations must be unit quaternions"].append(s)
+                    continue
+                rows = steps if k == "actions" else steps + 1 if k in ("velocities", "scores") or re.fullmatch(r"joints/\d+/(positions|velocities|targets)", k) else None
+                if rows is not None and len(x) != rows:
+                    errors["states: wrong number of rows"].append(f"{s}: {k} has {len(x)}, not {rows}")
+            passed = (r.get("replay") or r)["success"]
+            if (str(z["ended"]) == "success") != passed:
+                errors["states: the recording ended otherwise than results.jsonl says"].append(f"{s}: recorded {str(z['ended']) or 'no end'!r}")
+            elif not passed and "replay" not in r and len(z["scores"]) and abs(float(z["scores"][-1]) - r["score"]) > 1e-3:
+                warnings["results.jsonl: a failure's score is not the subtask score recorded last"].append(f"{s}: {r['score']}, recorded {float(z['scores'][-1]):g}")
+    except FileNotFoundError:
+        errors["states/<sample>.npz missing"].append(s)
+    except Exception as e:  # noqa: BLE001  (a damaged zip raises many kinds)
+        errors["states: cannot be read"].append(f"{s} ({type(e).__name__})")
+
+
 def report(kind, found):
     for what, where in found.items():
         more = f", … {len(where) - SHOW} more" if len(where) > SHOW else ""
@@ -381,14 +479,26 @@ def print_robodojo(rows):
     print(f"{'Average':<16}{one(average[0])}    {one(average[1])}   without Open; {sum(r['success'] for r in rows.values())} / {len(rows)} in all")
 
 
+def print_robolab(rows):
+    """Success rate and score over all samples, as RoboLab reports them, and per difficulty."""
+    print(f"{'':<16}success  score")
+    for name in (*DIFFICULTIES, "All"):
+        got = [r for k, r in rows.items() if name in ("All", DIFFICULTY[k.rsplit("-", 1)[0]])]
+        both = [100 * sum(r[k] for r in got) / len(got) if got else 0 for k in ("success", "score")]
+        print(f"{name:<16}{one(both[0])}    {one(both[1])}   {sum(r['success'] for r in got)} / {len(got)}")
+    replays = sum("replay" in r for r in rows.values())
+    if replays:
+        print(f"{replays} recordings were made afterwards and differ from the run: the site marks them")
+
+
 def main():
     if len(sys.argv) not in (2, 3) or not os.path.isdir(sys.argv[1]):
         sys.exit(__doc__)
     root = sys.argv[1].rstrip("/")
     bench, protocol = check_run(root)
     robodojo = bench == "robodojo"
-    samples = robodojo_samples(protocol) if robodojo else SAMPLES
-    rows = check_results(root, bench, samples, {} if robodojo else protocol)
+    samples = robodojo_samples(protocol) if robodojo else [f"{t}-{i:02d}" for t in sorted(DIFFICULTY) for i in range(protocol)] if bench == "robolab" else SAMPLES
+    rows = check_results(root, bench, samples, protocol if bench == "libero" else {})
     missing = [s for s in samples if s not in rows]
     if missing:
         errors["results.jsonl: sample missing (count a crashed rollout as a failure)"] += missing
@@ -399,12 +509,14 @@ def main():
         check_trace(root, s, r["steps"])
         if robodojo:
             check_robodojo_states(root, s, r)
+        elif bench == "robolab":
+            check_robolab_states(root, s, r)
         else:
             check_states(root, s, r["steps"])
 
     report("WARN ", warnings)
     report("ERROR", errors)
-    (print_robodojo if robodojo else print_libero)(rows)
+    {"libero": print_libero, "robodojo": print_robodojo, "robolab": print_robolab}[bench](rows)
     print("NOT READY: fix the errors above" if errors else "READY to upload")
     if len(sys.argv) == 3 and not errors:
         with open(sys.argv[2], "w", newline="", encoding="utf-8") as f:

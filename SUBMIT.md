@@ -10,8 +10,9 @@ This page is the same for every benchmark. Each benchmark's guide adds its sampl
 |---|---:|---|
 | LIBERO | 2,000 | [`submission/libero/SUBMIT.md`](submission/libero/SUBMIT.md) |
 | RoboDojo | 2,100 | [`submission/robodojo/SUBMIT.md`](submission/robodojo/SUBMIT.md) |
+| RoboLab-120 | 1,200 | [`submission/robolab/SUBMIT.md`](submission/robolab/SUBMIT.md) |
 
-**Not run yet?** Read the guide first: the replays are best recorded while the agent runs, and for RoboDojo they have to be.
+**Not run yet?** Read the guide first: the replays are best recorded while the agent runs, and for RoboDojo and RoboLab-120 they have to be.
 
 **Using a coding agent?** Give it this line, with your benchmark and folder:
 
@@ -30,15 +31,15 @@ my-run/
   images/<sample>/...      the camera images the model saw (recommended)
 ```
 
-RoboDojo also needs `scenes/`. If you submit to several benchmarks, each gets its own folder, dataset and entry on the board. Two real samples of each show the format: [`example/libero/`](example/libero) and [`example/robodojo/`](example/robodojo).
+RoboDojo and RoboLab-120 also need `scenes/`. If you submit to several benchmarks, each gets its own folder, dataset and entry on the board. Two real samples of each show the format: [`example/libero/`](example/libero), [`example/robodojo/`](example/robodojo) and [`example/robolab/`](example/robolab).
 
 ### submission.json
 
-These fields are the same for every benchmark. The guides list the others and show a whole file: [LIBERO](submission/libero/SUBMIT.md#submissionjson), [RoboDojo](submission/robodojo/SUBMIT.md#submissionjson).
+These fields are the same for every benchmark. The guides list the others and show a whole file: [LIBERO](submission/libero/SUBMIT.md#submissionjson), [RoboDojo](submission/robodojo/SUBMIT.md#submissionjson), [RoboLab-120](submission/robolab/SUBMIT.md#submissionjson).
 
 | Field | |
 |---|---|
-| `benchmark` | `"libero"` or `"robodojo"` |
+| `benchmark` | `"libero"`, `"robodojo"` or `"robolab"` |
 | `agent.name`, `agent.params` | e.g. `"TurboRUA-SFT"`, `"4B"` |
 | `agent.interface` | `"json"` (one structured action per turn), `"code"` (writes code) or `"mcp"` (calls tools) |
 | `agent.training` | optional: `{"sft": true, "rl": false}` for supervised fine-tuning only. Report robot-specific training of the evaluated agent, excluding base model training and frozen tools. Omit any flag you cannot verify. |
@@ -78,7 +79,7 @@ One line per sample, for every sample of the benchmark:
 {"sample": "spatial-00-07", "success": true, "steps": 113, "turns": 9, "output_tokens": 6575, "end_reason": "success"}
 ```
 
-- `sample`, `success` and `steps` (control steps run) are required. RoboDojo also needs `score`.
+- `sample`, `success` and `steps` (control steps run) are required. RoboDojo and RoboLab-120 also need `score`.
 - `success` is the benchmark's own check in the simulator. What the agent says about its own progress does not count.
 - `turns`, `output_tokens` and `end_reason` (why the rollout stopped, e.g. `success`, `step_limit`, `token_limit`) are optional.
 - One rollout per sample: none is dropped or run again for a better result. The guides say what to do after a crash.
@@ -109,7 +110,7 @@ One line per sample, for every sample of the benchmark:
 
 ### states/&lt;sample&gt;.npz
 
-This is what the 3D replay plays. What to record depends on the simulator, and each guide has the code: [LIBERO](submission/libero/SUBMIT.md#states), [RoboDojo](submission/robodojo/SUBMIT.md#states-and-scenes).
+This is what the 3D replay plays. What to record depends on the simulator, and each guide has the code: [LIBERO](submission/libero/SUBMIT.md#states), [RoboDojo](submission/robodojo/SUBMIT.md#states-and-scenes), [RoboLab-120](submission/robolab/SUBMIT.md#states-and-scenes).
 
 ## 2. Check and upload
 
@@ -122,7 +123,7 @@ hf upload <you>/<agent>-<benchmark> my-run . --repo-type dataset
 
 ## 3. Open a pull request
 
-[Fork this repository](https://github.com/Littleor/RUA-Leaderboards/fork) and change two files, in `data/libero/` or `data/robodojo/`:
+[Fork this repository](https://github.com/Littleor/RUA-Leaderboards/fork) and change two files, in your benchmark's folder, `data/libero/`, `data/robodojo/` or `data/robolab/`:
 
 | File | |
 |---|---|
@@ -163,7 +164,7 @@ If something does not match, we reply in the pull request. Runs that differ from
 
 ## If you are an agent doing this for someone
 
-1. Read the benchmark's guide too: [LIBERO](submission/libero/SUBMIT.md) or [RoboDojo](submission/robodojo/SUBMIT.md). If you were not told which benchmark it is, ask.
+1. Read the benchmark's guide too: [LIBERO](submission/libero/SUBMIT.md), [RoboDojo](submission/robodojo/SUBMIT.md) or [RoboLab-120](submission/robolab/SUBMIT.md). If you were not told which benchmark it is, ask.
 2. Read their run's logs and write the folder above. Convert what is there; never make up a value. If a required field or file is missing, say which and ask. For `evaluation`, take what the logs show, ask once for the rest, and leave out what nobody knows.
 3. Run `check.py` until it prints `READY`. Do not change results to make it pass.
 4. Look for private content (local paths, host names, keys) in the files and show them what you found.

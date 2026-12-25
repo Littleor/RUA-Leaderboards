@@ -1,0 +1,41 @@
+{
+  "benchmark": "robolab",
+  "agent": {
+    "name": "PEAR-27B",
+    "params": "27B",
+    "interface": "json",
+    "training": {
+      "sft": false,
+      "rl": true
+    },
+    "description": "Qwen3.8-27B trained with RL in simulation (LIBERO only), without demonstrations. Reasons, then outputs one JSON action per turn.",
+    "links": {
+      "paper": "https://arxiv.org/abs/2611.18562",
+      "project_page": "https://mit-han-lab.github.io/pear-blog/",
+      "code": "https://github.com/mit-han-lab/pear",
+      "model": "https://huggingface.co/mit-han-lab/Qwen3.8-27B-PEAR-LIBERO_only"
+    }
+  },
+  "protocol": {
+    "runs_per_task": 1,
+    "instruction_type": "default",
+    "sampling": {
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "seed": 64
+    },
+    "control": "absolute IK, 15 Hz",
+    "trained_on_eval_init_states": false,
+    "budget": "260,096 tokens of context for the whole episode, no context management, no turn limit; RoboLab's own time limit for each task",
+    "notes": [
+      "One run of each task so far. RoboLab asks for at least 10; the other nine will be added.",
+      "The states were recovered afterwards: every logged action was carried out again in the same version of RoboLab, and compared call by call with what the evaluation had logged.",
+      "Simulated on NVIDIA A100 GPUs, which have no RT cores."
+    ]
+  },
+  "software": {
+    "robolab": "ad45d4f974725d020f82c2b0d77d78533aeba2b3",
+    "isaac_sim": "5.1.0",
+    "isaac_lab": "2.3.2.post1"
+  }
+}

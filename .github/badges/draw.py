@@ -29,7 +29,7 @@ from fontTools.pens.transformPen import TransformPen
 from fontTools.ttLib import TTFont
 from fontTools.varLib.instancer import instantiateVariableFont
 
-BENCHES = {"libero": "LIBERO", "robodojo": "RoboDojo"}  # folder in data/ -> name on the badge
+BENCHES = {"libero": "LIBERO", "robodojo": "RoboDojo", "robolab": "RoboLab-120"}  # folder in data/ -> name on the badge
 APART = {"open"}  # a RoboDojo dimension that its average leaves out
 SITE = "https://littleor.github.io/RUA-Leaderboards"
 RAW = "https://raw.githubusercontent.com/Littleor/RUA-Leaderboards/badges"
@@ -48,7 +48,10 @@ fonts = {}
 
 
 def suites_of(bench):
-    """What the average is over: sample -> its suite, or None for one that does not count."""
+    """What the average is over: sample -> its suite, or None for one that does not count.
+
+    RoboLab-120 averages over its samples. All its tasks have the same number of runs, so each task is a suite here.
+    """
     with open(f"{DATA}/{bench}/tasks.csv", encoding="utf-8") as f:
         dimension = {row["task"]: row.get("dimension") for row in csv.DictReader(f)}
 

@@ -1,0 +1,121 @@
+task,difficulty,instruction
+AnimalsInBinTask,simple,Put the lizards in the bin
+AppleAndYogurtInBowlTask,moderate,Put the apple and yogurt in the bowl
+BBQSauceInBinTask,simple,Put the red BBQ sauce bottles in the grey bin
+BagelsOnPlateTask,simple,Put the bagels on the plate
+BananaInBowlTask,simple,Pick up the banana and place it in the bowl
+BananaOnPlateTask,simple,Pick up the banana and put it on the plate
+BananaThenRubiksCubeTask,simple,put the banana then the cube in the bowl
+BananasInBinOneMoreTask,moderate,Put one (1) more bananas in the grey bin.
+BananasInBinThreeTotalTask,moderate,Make sure there are 3 (three) bananas in the grey bin.
+BananasInCrateTask,moderate,Put 2 bananas in the crate
+BananasOutOfBinTask,moderate,Take the bananas out
+BigPumpkinInBinTask,simple,Put the bigger pumpkin in the bin
+BlackItemsInBinTask,complex,Put the black items in the grey bin
+BlockStackingOrderAgnosticTask,complex,Stack the blocks into a tower
+BlockStackingSpecifiedOrderTask,complex,"Stack the blocks in the order from bottom to top: red, blue, green, yellow"
+BlocksInBinTask,complex,Sort all colored blocks into the bin
+BowlInBinTask,simple,put the bowl in the grey bin
+BowlStackingLeftOnRightTask,simple,Stack the left bowl on the right bowl
+BowlStackingRightOnLeftTask,simple,Stack the right bowl on the left bowl
+ButterAboveRaisinTask,simple,Pick up the butter box and place it on top of the raisin box
+CannedFoodInBinTask,simple,Put the canned food in the grey bin
+ClampInRightBinTask,simple,Put the spring clamp in the right bin
+CleanUpToysTask,complex,Clean up all the smaller toys and leave the birdhouse on the table
+ClearOrganicObjectsTask,complex,Clear away the organic objects
+ClutterPlasticTask,moderate,Put all plastic bottles away in the bin
+ClutterPumpkinTask,simple,Put all the pumpkins away in the bin
+CoffeePotInBinTask,simple,Put the coffee pot in the grey bin
+CondimentsInBinTask,complex,Sort the sauce condiments into the grey bin
+CookingClearPlateTask,moderate,Put the two measuring cups outside of the plate
+CookingPickPastaToolTask,simple,Move the pink tool from this utensil container to the other utensil holder
+CubesAndBlocksInBinTask,complex,Put all the cubes and blocks in the bin
+DishesInBinTask,moderate,Put the dishware in the grey bin
+ElectronicsInBinTask,complex,Put the electronic devices in the grey bin
+FoodPacking1BoxesTask,simple,Pack boxed foods into the bin
+FoodPacking1CansTask,simple,Pack canned foods into the bin
+FoodPacking2BoxesTask,simple,Pack boxed foods into the bin
+FoodPacking2CansTask,simple,Pack canned foods into the bin
+FoodPacking3BoxesTask,moderate,Pack boxed foods into the bin
+FoodPacking3CansTask,moderate,Pack canned foods into the bin
+FoodPackingByColorTask,moderate,Pack yellow objects in right container and blue object in the left container
+FruitsGreenLimesOnPlateTask,simple,Put all the green fruit on the plate
+FruitsMovingOrangeOrLimeTask,simple,Move an orange or a lime to the wood bowl
+FruitsMovingTask,simple,Move an orange to the white bowl
+FruitsOnPlate3Task,complex,Put three (3) fruits on the plate
+FruitsOnPlateTask,complex,Put all the fruits on the plate
+FruitsOnionTask,simple,Put the onion in the wood bowl
+FruitsOnionToPlateTask,simple,Put the onion on the plate
+FruitsOrangesOnPlateTask,moderate,Put all the oranges on the plate
+GrabABagelTask,simple,Grab a bagel
+GrabAFruitTask,simple,Pick up a fruit
+GreenSpoonsInPotTask,complex,Put the green spoons in the pot
+HammersInLeftBinTask,moderate,Put the red hammer and black hammer in the left bin
+JugsOnShelfTask,simple,Put all the jugs on the shelf
+KeyboardOutOfBinTask,simple,Take the keyboard out of the bin and put it on the table
+LargerObjectRaisinBoxInBinTask,simple,Place the larger object in the grey bin.
+MarkerInMugTask,moderate,Put the whiteboard marker in the mug
+MouseOnKeyboardTask,simple,Put the computer mouse on the keyboard
+MoveBananaToBagelPlateTask,simple,Move the bananas to the bagel plate
+MustardAboveRaisinTask,simple,Place the mustard on the raisin box.
+MustardInLeftBinTask,simple,Put the mustard in the left bin
+MustardInRightBinTask,simple,Put the mustard in the right bin
+NonHammerToolsInRightBinTask,moderate,Put the non-hammer tools in the right bin
+OneBottleInSquarePailTask,simple,Put any white plastic bottle in the square pail
+OneBottleOnShelfTask,simple,Put any white plastic bottle on the shelf
+PhoneOrRemoteInBinTask,simple,Put the phone or the remote in the grey bin
+PickDrillTask,simple,Pick up the cordless drill.
+PickGlassesTask,simple,Pick up the eye glasses
+PickOrangeObjectTask,simple,Pick up the orange measuring cup
+PickUpBluePitcherTask,moderate,Pick up the large blue pitcher
+PickUpGreenObjectTask,simple,Pick up the green vegetable block
+PinkSpoonInPotTask,moderate,Put the pink spaghetti spoon in the pot
+PlasticBottlesInSquarePailTask,complex,Put all the small plastic bottles in the square pail
+PutBowlOnShelfTopTask,simple,Put the serving bowl anywhere on the shelf in front of you
+PutMugsOnShelfTask,moderate,Put the two mugs on the shelf
+PutTwoMugsOnShelfTask,moderate,Put two (2) mugs on the wire shelf
+RecycleCartonTask,simple,Put the recyclable cartons in the grey bin
+RecycleCartonsOnBoxTask,simple,Put the cartons that can be recycled on the box
+RecycleCartonsVerticalCrateTask,moderate,Put the cartons that can be recycled in the vertical crate
+RedDishesInBinTask,simple,Put the red dishware in the grey bin
+RedItemsInBinTask,moderate,Put all the red things in the grey bin
+ReorientAllMugsTask,complex,Reorient all the mugs upright so that the opening is facing upwards.
+ReorientJugTask,moderate,Stand the jug upright
+ReorientRedMugTask,moderate,Put the red mug upright so that the opening is facing upwards.
+ReorientWhiteMugsTask,moderate,Make sure all the white mugs are upright so that the opening is facing upwards.
+RubiksCubeAndBananaTask,simple,Put the cube and the banana in the bowl
+RubiksCubeBehindBowlTask,moderate,Put the rubiks cube behind the bowl
+RubiksCubeInFrontOfBowlTask,moderate,Put the rubiks cube in front of the bowl
+RubiksCubeLeftOfBowlTask,moderate,Put the rubiks cube to the left of the bowl
+RubiksCubeOrBananaTask,simple,Put the cube or the banana in the bowl
+RubiksCubeRightOfBowlTask,moderate,Put the rubiks cube to the right of the bowl
+RubiksCubeTask,simple,Put the cube in the bowl
+RubiksCubeThenBananaTask,simple,Put the cube then the banana in the bowl
+RubiksCubesInBinTask,complex,Sort all rubiks cubes into the bin
+SauceBottlesCrateTask,simple,Put the red bbq sauce bottle in the crate
+SmallPumpkinInBinTask,simple,Put the small pumpkin in the bin
+SmallerObjectButterInBinTask,simple,Place the smaller object in the grey bin.
+SmartphoneInBinTask,simple,Put the smartphone in the grey bin
+SpoonInMugTask,moderate,Put the metal spoon that's in the wooden bowl in the mug
+SpoonsInPotTask,complex,Put all of the serving spoons with no holes in the pot
+Stack3RubiksCubeTask,moderate,Stack the rubiks cubes in a tower
+StackWhiteMugsTask,moderate,Stack the white mugs on top of each other.
+StackYellowOnRedTask,moderate,Stack the yellow block on the red block
+TakeMeasuringSpoonOutTask,simple,Take the white colored measuring spoon out of the red bowl and put it on the table.
+TakeMugsOffOfShelfTask,moderate,Take the mugs off the shelf
+TakeSpatulaOffShelfTask,moderate,Take the spatula off the shelf and put it on the table
+ThrowAwayAppleTask,simple,Throw away the apple
+ThrowAwaySnacksTask,simple,Put away the snacks in the bin
+ToolOrganizationBothTask,moderate,Put hammers in the right bin and do not touch anything else
+ToolOrganizationTask,moderate,Put the red hammer and black hammer in the left bin
+ToolsPickingAllHammersTask,complex,Take out all the hammers and put them on the table
+ToolsPickingDrillTask,simple,Select the cordless drill and put it on the table
+ToolsPickingHammerTask,simple,Select the blue hammer and put it on the table
+ToyInBinTask,simple,Put the lizard away in the bin
+UnstackRubiksCubeTask,moderate,Unstack the rubiks cube tower
+UtensilsInMugTask,moderate,Put the fork and spoon in the ceramicmug
+WhiteMugInCenterOfTableTask,moderate,Put the white mug in the center of the table.
+WhiteMugsInBinTask,simple,Clean up the white mugs
+WoodSpatulaToBowlTask,simple,Put the wooden spatula in the bowl
+YellowAndWhiteObjectsInBinTask,simple,Put all white objects and yellow objects in the grey bin
+YogurtInBowlTask,simple,Put the small red yogurt in the red bowl
