@@ -39,6 +39,7 @@
 
 ## News
 
+- **2026-12-25:** Added [SPAR-9B-RL-RoboDojo](https://arxiv.org/abs/2612.22941), the first full run on [RoboDojo](#robodojo): all 2,100 samples, each with its 3D replay.
 - **2026-12-25:** 3D replay now supports [RoboLab-120](#robolab-120). Our compute only reached for a preview, 120 of its 1,200 samples run by PEAR-27B, so it is **open for submissions**: [send us your full run](submission/robolab/SUBMIT.md)!
 - **2026-12-24:** Added [SmolRUA-VL-2B-SFT and SmolRUA-Omni-2B-SFT](https://github.com/Littleor/RUA-Leaderboards/pull/3), and [PEAR-Go-27B](https://github.com/Littleor/RUA-Leaderboards/pull/4).
 - **2026-12-24:** 3D replay now supports [RoboDojo](#robodojo). We still have no results for it, so it is **open for submissions**: [send us yours](submission/robodojo/SUBMIT.md), so that others can look them up and cite your paper!
@@ -49,7 +50,7 @@ Every agent added has its own entry on the [News page](https://littleor.github.i
 
 ## Results
 
-One table per benchmark: [LIBERO](#libero), and [RoboDojo](#robodojo) and [RoboLab-120](#robolab-120), which are open for submissions.
+One table per benchmark: [LIBERO](#libero), [RoboDojo](#robodojo) and [RoboLab-120](#robolab-120). The last two are open for submissions.
 
 ### LIBERO
 
@@ -86,15 +87,23 @@ Before comparing two agents:
 
 ### RoboDojo
 
-2,100 samples: 42 tasks × 50 layouts, in five dimensions.
+Success rate (%) over 2,100 samples: 42 tasks × 50 layouts, in five dimensions. The average is over all samples, Open included; RoboDojo's own average leaves Open out.
 
-**No results yet.** Online 3D replay is already fully supported for RoboDojo. But our compute is limited, so we are evaluating only some of the released checkpoints ourselves. We would love to have yours: once your results are here, others can look them up, replay them and cite your paper. [How to submit](submission/robodojo/SUBMIT.md)
+<!-- robodojo-scores:start (generated, do not edit by hand) -->
+
+| Agent | Params | Interface | Average | Generalization | Memory | Precision | Long-horizon | Open | Samples |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| [SPAR-9B-RL-RoboDojo](https://arxiv.org/abs/2612.22941) | 9B | JSON | **13.7** | 10.3 | 17.3 | 1.3 | 16.5 | 25.8 | [csv](data/robodojo/results/spar-9b-rl-robodojo.csv) |
+
+<!-- robodojo-scores:end -->
+
+**Open for submissions.** Our compute is limited, so we cannot evaluate every agent ourselves. [Submit your results](submission/robodojo/SUBMIT.md), and everyone can easily look them up and cite them.
 
 ### RoboLab-120
 
 1,200 samples: 120 tasks × 10 runs. The average is over all samples, as RoboLab reports it; the site also shows the simple, moderate and complex tasks apart.
 
-**No full results yet, open for submissions.** Online 3D replay is already fully supported for RoboLab-120. But our compute is limited: all we could run is a preview, one run of each task with PEAR-27B (120 of the 1,200 samples), so that you can see on the site what the replays look like. We would love to have your full run: once your results are here, others can look them up, replay them and cite your paper. [How to submit](submission/robolab/SUBMIT.md)
+**No full run yet, open for submissions.** Our compute is limited, so we cannot evaluate every agent ourselves: so far the site has a preview, 120 of the 1,200 samples run by PEAR-27B. [Submit your results](submission/robolab/SUBMIT.md), and everyone can easily look them up and cite them.
 
 ## Data
 

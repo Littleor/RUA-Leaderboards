@@ -1,1 +1,20 @@
-[]
+[
+  {
+    "id": "spar-9b-rl-robodojo",
+    "name": "SPAR-9B-RL-RoboDojo",
+    "params": "9B",
+    "interface": "json",
+    "training": {
+      "sft": true,
+      "rl": true
+    },
+    "description": "Released Qwen3.5-9B SPAR checkpoint for RoboDojo, evaluated in zero-CoT Fast mode with one JSON delta-EEF action per turn.",
+    "notes": "All 2,100 RoboDojo episodes in SPAR's own published harness, with its full history up to 260,096 tokens. Simulated in Isaac Sim 5.1 on NVIDIA A100 GPUs, which have no RT cores and no DLSS Ray Reconstruction, so camera images can differ from those of the cards RoboDojo is usually run on.",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.22941",
+      "project_page": "https://manyuan97.github.io/spar/",
+      "code": "https://github.com/manyuan97/spar",
+      "model": "https://huggingface.co/manyuan97/SPAR-9B-RL-RoboDojo"
+    }
+  }
+]

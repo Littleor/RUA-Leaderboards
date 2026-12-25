@@ -463,7 +463,7 @@ def print_libero(rows):
 
 
 def print_robodojo(rows):
-    """Success rate and score per dimension. The average leaves out Open, as RoboDojo's own does."""
+    """Success rate and score per dimension. The board's average is over all samples; RoboDojo's own leaves out Open."""
     print(f"{'':<16}success  score")
     counted = []
     for d in DIMENSIONS:
@@ -472,8 +472,10 @@ def print_robodojo(rows):
         if d != "Open":
             counted.append(both)
         print(f"{d:<16}{one(both[0])}    {one(both[1])}   {sum(r['success'] for r in got)} / {len(got)}")
-    average = [sum(x) / len(counted) for x in zip(*counted)]
-    print(f"{'Average':<16}{one(average[0])}    {one(average[1])}   without Open; {sum(r['success'] for r in rows.values())} / {len(rows)} in all")
+    average = [100 * sum(r[k] for r in rows.values()) / len(rows) if rows else 0 for k in ("success", "score")]
+    print(f"{'Average':<16}{one(average[0])}    {one(average[1])}   {sum(r['success'] for r in rows.values())} / {len(rows)}")
+    own = [sum(x) / len(counted) for x in zip(*counted)]
+    print(f"{'Without Open':<16}{one(own[0])}    {one(own[1])}   RoboDojo's own average, over the other four")
 
 
 def print_robolab(rows):

@@ -2,7 +2,7 @@
 
 [`SUBMIT.md`](../../SUBMIT.md) has the three steps and the files every benchmark shares. Read it first; this page adds what is particular to [RoboDojo](https://github.com/RoboDojo-Benchmark/RoboDojo).
 
-**We need your runs.** Online 3D replay is already fully supported for RoboDojo. But our compute is limited, so we are evaluating only some of the released checkpoints ourselves. Once your results are here, others can look them up, replay them and cite your paper.
+**We need your runs.** Our compute is limited, so we cannot evaluate every agent ourselves. Submit your results, and everyone can easily look them up and cite them.
 
 **Before you run,** add the [recorder](#states-and-scenes): `states/` and `scenes/` have to be recorded while the agent runs.
 
@@ -102,7 +102,7 @@ recorder.save(f"states/{sample}.npz", f"scenes/{sample}.usdc")
 
 ## Scores
 
-[`check.py`](../../check.py) prints the success rate and the score of each dimension. The average leaves out Open, as RoboDojo's own does.
+[`check.py`](../../check.py) prints the success rate and the score of each dimension. The average on the board is over all 2,100 samples, Open included. RoboDojo's own average, which leaves Open out, is printed below it.
 
 ## How we verify success
 

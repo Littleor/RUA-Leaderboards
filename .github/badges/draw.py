@@ -13,7 +13,6 @@ branch after every change to data/. READMEs elsewhere link to these paths: do no
 Each SVG holds its light and its dark colors. Its text is outlines of the site's font (Inter), because GitHub shows an SVG
 without web fonts.
 """
-import collections
 import csv
 import html
 import io
@@ -30,7 +29,6 @@ from fontTools.ttLib import TTFont
 from fontTools.varLib.instancer import instantiateVariableFont
 
 BENCHES = {"libero": "LIBERO", "robodojo": "RoboDojo", "robolab": "RoboLab-120"}  # folder in data/ -> name on the badge
-APART = {"open"}  # a RoboDojo dimension that its average leaves out
 SITE = "https://littleor.github.io/RUA-Leaderboards"
 RAW = "https://raw.githubusercontent.com/Littleor/RUA-Leaderboards/badges"
 
@@ -47,42 +45,23 @@ COLORS = {  # class: attribute, light, dark
 fonts = {}
 
 
-def suites_of(bench):
-    """What the average is over: sample -> its suite, or None for one that does not count.
-
-    RoboLab-120 averages over its samples. All its tasks have the same number of runs, so each task is a suite here.
-    """
-    with open(f"{DATA}/{bench}/tasks.csv", encoding="utf-8") as f:
-        dimension = {row["task"]: row.get("dimension") for row in csv.DictReader(f)}
-
-    def suite(sample):
-        task = sample.rsplit("-", 1)[0]
-        name = dimension[task] or task.split("-")[0]  # LIBERO's tasks are named after their suite
-        return None if name in APART else name
-    return suite
-
-
 def ranking(bench):
-    """[(rank, agent)], best first, as the site ranks: by the average over suites, each suite weighing the same.
+    """[(rank, agent)], best first, as the site ranks: by the success rate over all samples.
 
     Agents whose numbers come from their paper take a rank too.
     """
     rows = []
     with open(f"{DATA}/{bench}/agents.json", encoding="utf-8") as f:
         agents = json.load(f)
-    suite = suites_of(bench)
     for agent in agents:
         if not re.fullmatch(r"[a-z0-9-]+", agent["id"]):
             sys.exit(f"{bench}: bad id {agent['id']!r}")
         if "reported" in agent:
             average = agent["reported"]["average"] / 100
         else:
-            suites = collections.defaultdict(list)
             with open(f"{DATA}/{bench}/results/{agent['id']}.csv", encoding="utf-8") as f:
-                for row in csv.DictReader(f):
-                    suites[suite(row["sample"])].append(int(row["success"]))
-            suites.pop(None, None)
-            average = sum(sum(s) / len(s) for s in suites.values()) / len(suites)
+                passed = [int(row["success"]) for row in csv.DictReader(f)]
+            average = sum(passed) / len(passed)
         rows.append((average, agent))
     rows.sort(key=lambda r: -r[0])
     return [(i + 1, agent) for i, (_, agent) in enumerate(rows)]

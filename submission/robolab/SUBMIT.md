@@ -2,7 +2,7 @@
 
 [`SUBMIT.md`](../../SUBMIT.md) has the three steps and the files every benchmark shares. Read it first; this page adds what is particular to [RoboLab](https://research.nvidia.com/labs/srl/projects/robolab).
 
-**We need your runs.** Online 3D replay is already fully supported for RoboLab-120. But our compute is limited: all we could run is a preview, one run of each task with PEAR-27B, so that you can see what the replays look like. Once your results are here, others can look them up, replay them and cite your paper.
+**We need your runs.** Our compute is limited, so we cannot evaluate every agent ourselves. So far there is only a preview, one run of each task with PEAR-27B. Submit your results, and everyone can easily look them up and cite them.
 
 **Before you run,** add the [recorder](#states-and-scenes): `states/` and `scenes/` are recorded while the agent runs.
 
