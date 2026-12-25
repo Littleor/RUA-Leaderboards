@@ -11,9 +11,22 @@
 <a href="SUBMIT.md"><img src="assets/badges/submit.svg" alt="Submit your RUA"></a>
 <a href="https://arxiv.org/abs/2612.21840"><img src="assets/badges/paper.svg" alt="TurboRUA paper (arXiv)"></a>
 
+<p><a href="#libero"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/benchmarks/libero-dark.webp">
+  <img src="assets/benchmarks/libero.webp" width="32%" alt="LIBERO: 40 tasks, 2,000 samples">
+</picture></a>
+<a href="#robodojo"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/benchmarks/robodojo-dark.webp">
+  <img src="assets/benchmarks/robodojo.webp" width="32%" alt="RoboDojo: 42 tasks, 2,100 samples">
+</picture></a>
+<a href="#robolab-120"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/benchmarks/robolab-dark.webp">
+  <img src="assets/benchmarks/robolab.webp" width="32%" alt="RoboLab-120: 120 tasks, 1,200 samples">
+</picture></a></p>
+
 </div>
 
-**RUA Leaderboard** compares robot-use agents (RUAs): vision-language models that operate a robot through actions, code or tool calls. This repository records **which samples each agent passed**; the [website](https://littleor.github.io/RUA-Leaderboards/) opens the rollouts behind them.
+**RUA Leaderboard** compares robot-use agents (RUAs): vision-language models that operate a robot through actions, code or tool calls. It covers **[LIBERO](#libero)**, **[RoboDojo](#robodojo)** and **[RoboLab-120](#robolab-120)**. This repository records **which samples each agent passed**; the [website](https://littleor.github.io/RUA-Leaderboards/) opens the rollouts behind them.
 
 <p align="center"><a href="https://littleor.github.io/RUA-Leaderboards/"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.webp">
