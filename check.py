@@ -80,6 +80,8 @@ REQUIRED = {
 EXAMPLE = {"libero": "spatial-00-07", "robodojo": "stack_bowls-07", "robolab": "BananaInBowlTask-07"}
 INTERFACES = ("json", "code", "mcp")
 EVALUATION = ("gpus", "hours", "latency", "code", "notes")  # all optional
+SITE = "https://littleor.github.io/RUA-Leaderboards"
+BADGES = "https://raw.githubusercontent.com/Littleor/RUA-Leaderboards/badges"
 SHOW = 5  # examples printed per kind of problem
 
 errors, warnings = collections.defaultdict(list), collections.defaultdict(list)
@@ -490,11 +492,50 @@ def print_robolab(rows):
         print(f"{replays} recordings were made afterwards and differ from the run: the site marks them")
 
 
+def check_readme(root, bench, expected_id=None, agent_name=None):
+    """Check the Hugging Face dataset card: leaderboard link, pre-placed rank badge and agent name."""
+    try:
+        with open(f"{root}/README.md", encoding="utf-8") as f:
+            text = f.read()
+    except FileNotFoundError:
+        errors["README.md missing (add a dataset card for Hugging Face; see SUBMIT.md#readmemd)"].append("README.md")
+        return
+    except (OSError, ValueError) as e:
+        errors["README.md cannot be read"].append(str(e))
+        return
+    if not text.strip():
+        errors["README.md is empty (add a dataset card for Hugging Face; see SUBMIT.md#readmemd)"].append("README.md")
+        return
+    if SITE not in text:
+        warnings[f"README.md: link to the RUA Leaderboard website ({SITE}/)"].append("README.md")
+    m = re.search(rf"{re.escape(BADGES)}/{bench}/([a-z0-9-]+)\.svg\b", text)
+    if not m:
+        warnings[f"README.md: include the rank badge ({BADGES}/{bench}/<id>.svg, with your agent's id)"].append("README.md")
+    else:
+        badge_id = m.group(1)
+        page = f"{SITE}/model/{badge_id}" if bench == "libero" else f"{SITE}/{bench}/model/{badge_id}"
+        if not re.search(rf"{re.escape(page)}/?(?![a-z0-9-])", text):
+            warnings[f"README.md: link the badge to the agent's page ({page}/)"].append("README.md")
+        if expected_id and re.fullmatch(r"[a-z0-9-]+", expected_id) and badge_id != expected_id:
+            warnings[f"README.md: badge id ({badge_id}) differs from CSV name ({expected_id}); both should match agents.json"].append("README.md")
+    if agent_name and agent_name.lower() not in text.lower():
+        warnings[f"README.md: does not mention the agent's name ({agent_name})"].append("README.md")
+
+
 def main():
     if len(sys.argv) not in (2, 3) or not os.path.isdir(sys.argv[1]):
         sys.exit(__doc__)
     root = sys.argv[1].rstrip("/")
     bench, protocol = check_run(root)
+    agent_name = None
+    try:
+        agent = load(f"{root}/submission.json").get("agent")
+        if isinstance(agent, dict) and is_text(agent.get("name")):
+            agent_name = agent["name"].strip()
+    except (OSError, ValueError, AttributeError):
+        pass
+    expected_id = os.path.splitext(os.path.basename(sys.argv[2]))[0] if len(sys.argv) == 3 else None
+    check_readme(root, bench, expected_id, agent_name)
     robodojo = bench == "robodojo"
     samples = robodojo_samples(protocol) if robodojo else [f"{t}-{i:02d}" for t in sorted(DIFFICULTY) for i in range(protocol)] if bench == "robolab" else SAMPLES
     rows = check_results(root, bench, samples, protocol if bench == "libero" else {})

@@ -39,6 +39,7 @@ my-run/
   results.jsonl            one line per sample
   traces/<sample>.json     what the model read, wrote and called
   states/<sample>.npz      the simulator's state at every control step
+  README.md                dataset card for Hugging Face: agent info, leaderboard link and rank badge
   images/<sample>/...      the camera images the model saw (recommended)
 ```
 
@@ -123,14 +124,74 @@ One line per sample, for [every sample of your run](#how-much-to-run):
 
 This is what the 3D replay plays. What to record depends on the simulator, and each guide has the code: [LIBERO](submission/libero/SUBMIT.md#states), [RoboDojo](submission/robodojo/SUBMIT.md#states-and-scenes), [RoboLab-120](submission/robolab/SUBMIT.md#states-and-scenes).
 
+### README.md
+
+The dataset card shown on Hugging Face. Include your agent's information and links, explain that the repository holds evaluation results submitted to the [RUA Leaderboard](https://littleor.github.io/RUA-Leaderboards/), and pre-place your rank badge using the same `<id>` you will add to `agents.json` in step 3:
+
+```markdown
+---
+tags:
+  - rua-leaderboard
+  - robotics
+  - evaluation
+  - libero
+---
+
+# My-Agent — LIBERO Evaluation Results
+
+[![My-Agent on the RUA Leaderboard](https://raw.githubusercontent.com/Littleor/RUA-Leaderboards/badges/libero/my-agent-4b.svg)](https://littleor.github.io/RUA-Leaderboards/model/my-agent-4b/)
+
+This dataset contains the full evaluation rollouts (per-sample outcomes, model traces and simulator states) of **My-Agent** on LIBERO, submitted to the [RUA Leaderboard](https://littleor.github.io/RUA-Leaderboards/).
+
+Watch interactive 3D replays and inspect every turn on the [RUA Leaderboard agent page](https://littleor.github.io/RUA-Leaderboards/model/my-agent-4b/).
+
+## Agent
+
+- **Name:** My-Agent
+- **Params:** 4B
+- **Interface:** JSON
+- **Training:** SFT
+- **Description:** One sentence on how the agent acts.
+- **Links:** [Paper](https://...) · [Project page](https://...) · [Code](https://...) · [Model](https://...)
+
+## Evaluation
+
+- **Benchmark:** LIBERO (2,000 samples: 40 tasks × 50 initial states)
+- **Score:** 85.0% average (1700 / 2000) — Spatial 90.0%, Object 95.0%, Goal 85.0%, Long 70.0%
+- **Protocol:** Full sampling, hardware and software details are recorded in `submission.json`.
+
+## Contents
+
+- `submission.json` — agent metadata, evaluation protocol and software versions
+- `results.jsonl` — per-sample outcomes
+- `traces/` — turn-by-turn model inputs, outputs and calls
+- `states/` — recorded simulator states for 3D replay
+- `images/` — camera images seen by the model (if included)
+
+Format and verification: [Littleor/RUA-Leaderboards](https://github.com/Littleor/RUA-Leaderboards).
+```
+
+Use the badge image and agent page URL for your benchmark (replace `<id>` with your agent's id from `agents.json`):
+
+| Benchmark | Badge image | Agent page |
+|---|---|---|
+| LIBERO | `https://raw.githubusercontent.com/Littleor/RUA-Leaderboards/badges/libero/<id>.svg` | `https://littleor.github.io/RUA-Leaderboards/model/<id>/` |
+| RoboDojo | `https://raw.githubusercontent.com/Littleor/RUA-Leaderboards/badges/robodojo/<id>.svg` | `https://littleor.github.io/RUA-Leaderboards/robodojo/model/<id>/` |
+| RoboLab-120 | `https://raw.githubusercontent.com/Littleor/RUA-Leaderboards/badges/robolab/<id>.svg` | `https://littleor.github.io/RUA-Leaderboards/robolab/model/<id>/` |
+
+- The badge image is generated automatically once your pull request is merged (before then it shows as broken or alt text) and updates by itself whenever the leaderboard changes.
+- For RoboDojo or RoboLab-120, update the benchmark tag, name, scores, badge and page URLs, and list `scenes/` under Contents. Leave out any optional links or fields that do not apply.
+
 ## 2. Check and upload
 
 ```bash
 python check.py my-run my-agent-4b.csv
-hf upload <you>/<agent>-<benchmark> my-run . --repo-type dataset
+hf upload <you>/<agent>-<benchmark>-eval-results my-run . --repo-type dataset
 ```
 
-[`check.py`](check.py) needs only numpy. It prints your scores and lists what is missing. Once the folder is ready it writes `my-agent-4b.csv`, which you need in step 3. Make the dataset public.
+[`check.py`](check.py) needs only numpy. It prints your scores, checks `README.md` and lists what is missing. Once the folder is ready it writes `my-agent-4b.csv`, which you need in step 3.
+
+Keep the `-eval-results` suffix on the Hugging Face dataset name (e.g. `<you>/my-agent-4b-libero-eval-results`) so readers can tell at a glance that the repository holds evaluation results rather than model weights or training data. Make the dataset public.
 
 ## 3. Open a pull request
 
@@ -154,13 +215,13 @@ hf upload <you>/<agent>-<benchmark> my-run . --repo-type dataset
 }
 ```
 
-- `id` is the CSV's name: lower-case letters, digits and hyphens.
+- `id` is the CSV's name: lower-case letters, digits and hyphens. Use the same `id` in your dataset's `README.md` badge.
 - The other fields are the ones in your `submission.json`. `training`, `description`, `notes` and `links` are optional.
 - Leave the tables in `README.md` alone. We update them after merging.
 
 The pull request's description starts as a short form: fill in the dataset link and the output of `check.py`. Still uploading? Open it as a draft.
 
-Once it is merged, your agent gets a [rank badge](README.md#badge) for its own README.
+Once it is merged, your agent's [rank badge](README.md#badge) goes live automatically in your dataset's `README.md`, and you can add the same line to your model or code README.
 
 ## What we verify
 
@@ -176,8 +237,8 @@ If something does not match, we reply in the pull request. Runs that differ from
 ## If you are an agent doing this for someone
 
 1. Read the benchmark's guide too: [LIBERO](submission/libero/SUBMIT.md), [RoboDojo](submission/robodojo/SUBMIT.md) or [RoboLab-120](submission/robolab/SUBMIT.md). If you were not told which benchmark it is, ask.
-2. Read their run's logs and write the folder above. Convert what is there; never make up a value. If a required field or file is missing, say which and ask. For `evaluation`, take what the logs show, ask once for the rest, and leave out what nobody knows.
-3. Run `check.py` until it prints `READY`. Do not change results to make it pass.
+2. Read their run's logs and write the folder above, including [`README.md`](#readmemd) with the agent's info, links, evaluation summary, link to the RUA Leaderboard website and pre-placed rank badge (matching the `<id>` used for the CSV and `agents.json`). Convert what is there; never make up a value. If a required field or file is missing, say which and ask. For `evaluation`, take what the logs show, ask once for the rest, and leave out what nobody knows.
+3. Run `check.py` until it prints `READY`. Do not change results to make it pass. Fill the printed scores into `README.md` and run `check.py` again if needed.
 4. Look for private content (local paths, host names, keys) in the files and show them what you found.
-5. Ask before uploading, because the dataset is public, and again before opening the pull request.
+5. Ask before uploading, because the dataset is public, and name the Hugging Face repository `<you>/<agent>-<benchmark>-eval-results`. Ask again before opening the pull request.
 6. Open the pull request with `gh pr create --repo Littleor/RUA-Leaderboards --body-file <file>`. Write that file from [`.github/PULL_REQUEST_TEMPLATE.md`](.github/PULL_REQUEST_TEMPLATE.md) and keep its headings. Let them tick the boxes under Confirm, or ask them before you do.
