@@ -39,6 +39,7 @@
 
 ## News
 
+- **2026-12-25:** Added [PyRUA-Coder-1.0](https://github.com/Littleor/RUA-Leaderboards/pull/7) on [RoboDojo](#robodojo).
 - **2026-12-25:** Added [SPAR-9B-RL-RoboDojo](https://arxiv.org/abs/2612.22941), the first full run on [RoboDojo](#robodojo): all 2,100 samples, each with its 3D replay.
 - **2026-12-25:** 3D replay now supports [RoboLab-120](#robolab-120). Our compute only reached for a preview, 120 of its 1,200 samples run by PEAR-27B, so it is **open for submissions**: [send us your full run](submission/robolab/SUBMIT.md)!
 - **2026-12-24:** Added [SmolRUA-VL-2B-SFT and SmolRUA-Omni-2B-SFT](https://github.com/Littleor/RUA-Leaderboards/pull/3), and [PEAR-Go-27B](https://github.com/Littleor/RUA-Leaderboards/pull/4).
@@ -93,6 +94,7 @@ Success rate (%) over 2,100 samples: 42 tasks × 50 layouts, in five dimensions.
 
 | Agent | Params | Interface | Average | Generalization | Memory | Precision | Long-horizon | Open | Samples |
 | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| [PyRUA-Coder-1.0](https://arxiv.org/abs/2612.17172) | 27B | Code | **33.3** | 26.8 | 65.0 | 7.8 | 28.3 | 50.0 | [csv](data/robodojo/results/pyrua-coder-1-0.csv) |
 | [SPAR-9B-RL-RoboDojo](https://arxiv.org/abs/2612.22941) | 9B | JSON | **13.7** | 10.3 | 17.3 | 1.3 | 16.5 | 25.8 | [csv](data/robodojo/results/spar-9b-rl-robodojo.csv) |
 
 <!-- robodojo-scores:end -->
