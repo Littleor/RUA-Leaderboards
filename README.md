@@ -69,6 +69,7 @@ Success rate (%) over 2,000 samples: 4 suites × 10 tasks × 50 initial states.
 | [TurboRUA-RL](https://arxiv.org/abs/2612.21840) | 4B | JSON | **74.7** | 86.0 | 95.4 | 66.0 | 51.2 | [csv](data/libero/results/turborua-4b-rl.csv) |
 | [PEAR-27B](https://arxiv.org/abs/2611.18562) [^paper] | 27B | JSON | **74.4** | 85.8 | 97.0 | 61.4 | 53.2 | – |
 | [TinyAstral-4B](https://arxiv.org/abs/2610.41216) | 4B | JSON | **74.3** | 81.2 | 95.2 | 74.2 | 46.4 | [csv](data/libero/results/tinyastral-4b.csv) |
+| [Datum-4B-SFT](https://arxiv.org/abs/2612.35146) | 4B | JSON | **74.3** | 84.0 | 97.0 | 73.6 | 42.4 | [csv](data/libero/results/datum-4b-sft.csv) |
 | [CaPtain-4B](https://arxiv.org/abs/2610.40799) | 4B | Code | **73.6** | 95.8 | 95.0 | 64.4 | 39.2 | [csv](data/libero/results/captain-4b.csv) |
 | [TurboRUA-SFT](https://arxiv.org/abs/2612.21840) | 4B | JSON | **72.3** | 87.6 | 95.2 | 63.2 | 43.0 | [csv](data/libero/results/turborua-4b-sft.csv) |
 | [Fast-RUA-4B-SFT](https://arxiv.org/abs/2612.06021) | 4B | Code | **69.1** | 69.0 | 87.4 | 74.0 | 46.0 | [csv](data/libero/results/fast-rua-4b-sft.csv) |
