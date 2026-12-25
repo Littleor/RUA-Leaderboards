@@ -229,5 +229,21 @@
       "model": "https://huggingface.co/Zigeng/PEAR-Go-27B-LIBERO",
       "dataset": "https://huggingface.co/datasets/Zigeng/PEAR-Go-27B-LIBERO-rollouts"
     }
+  },
+  {
+    "id": "datum-4b-rl",
+    "name": "Datum-4B-RL",
+    "params": "4B",
+    "interface": "json",
+    "description": "Qwen3.5-4B trained with scripted simulation demonstrations and general self-replay, followed by 40 online RL updates.",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.35146",
+      "project_page": "https://bennidict23.github.io/Datum-4B/",
+      "code": "https://github.com/bennidict23/Datum-4B",
+      "model": "https://huggingface.co/benni23/Datum-4B-RL",
+      "dataset": "https://huggingface.co/datasets/benni23/Datum-4B-RL-LIBERO"
+    },
+    "notes": "SFT used independently generated training layouts, filtered against the evaluation starts. Online RL sampled from the standard LIBERO evaluation starts. The model saw two RGB views and the robot state each turn. Following the PEAR evaluation code, the two instructions with left/right terms were adjusted to match the rotated camera views. The simulator was seeded with 7, with 10 settling steps excluded. Images were not retained. States are reconstructed from logged low-level actions.",
+    "training": {"sft": true, "rl": true}
   }
 ]
