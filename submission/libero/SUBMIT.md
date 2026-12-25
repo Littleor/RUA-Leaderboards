@@ -2,13 +2,23 @@
 
 [`SUBMIT.md`](../../SUBMIT.md) has the three steps and the files every benchmark shares. Read it first; this page adds what is particular to [LIBERO](https://github.com/Lifelong-Robot-Learning/LIBERO).
 
+## How much to run
+
+**All 2,000 samples, once each:** 4 suites × 10 tasks × 50 init states.
+
+| | |
+|---|---|
+| **How often?** | Each init state once. Not the best of several tries, and no average over seeds. |
+| **Only a part of it?** | No. `check.py` lists every sample that is missing. If you ran 10 or 20 init states per task, run the others too: the samples you have stay valid if the agent and its settings are the same. |
+| **A rollout crashed or timed out?** | It is a failure. Do not run it again. Keep its line in `results.jsonl`, with the steps it ran. |
+| **Already ran it?** | No need to run the agent again. If you saved no states, [carry out the actions you logged](#states) once more and record them then. |
+
 ## Samples
 
-A **sample** is `<suite>-<task>-<init state>`, e.g. `spatial-00-07`. There are 2,000: 4 suites × 10 tasks × 50 init states.
+A **sample** is `<suite>-<task>-<init state>`, e.g. `spatial-00-07`.
 
 - Suites are `spatial`, `object`, `goal` and `long` (`libero_10`).
 - Each has tasks `00`-`09`, in LIBERO's default order, and init states `00`-`49` from LIBERO's own init-state files.
-- A crash or timeout is a failure: keep the line in `results.jsonl`, with the steps it ran.
 
 [`example/libero/`](../../example/libero) has two real samples of TurboRUA-SFT, one success and one failure. That run saved no camera images, so there is no `images/`.
 

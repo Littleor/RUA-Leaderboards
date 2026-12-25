@@ -2,16 +2,27 @@
 
 [`SUBMIT.md`](../../SUBMIT.md) has the three steps and the files every benchmark shares. Read it first; this page adds what is particular to [RoboLab](https://research.nvidia.com/labs/srl/projects/robolab).
 
-**Before you run,** add the [recorder](#states-and-scenes): `states/` and `scenes/` have to be recorded while the agent runs.
+**We need your runs.** Online 3D replay is already fully supported for RoboLab-120, and the board is open for submissions. Once your results are here, others can look them up, replay them and cite your paper.
+
+**Before you run,** add the [recorder](#states-and-scenes): `states/` and `scenes/` are recorded while the agent runs.
+
+## How much to run
+
+**1,200 samples:** 120 tasks × 10 runs. You can start with fewer runs of each task.
+
+| | |
+|---|---|
+| **How often?** | 10 runs of each task: RoboLab asks for at least 10. If you made more, submit the first 10. |
+| **Only a part of it?** | Yes, to start with: from 1 run of each task (120 samples), with the same runs for all 120 tasks. The board says how many of the 1,200 samples were run. |
+| **Adding the other runs later?** | Only run what is missing. Name the new runs `01`, `02`, …, add them to the same dataset, raise `protocol.runs_per_task` and open a pull request with the new CSV. The runs you submitted stay as they are. |
+| **Is the sampling seed fixed?** | Use another one for each run. Every run of a task starts from the same scene, so with the same seed the runs can repeat each other. |
+| **The simulator or a server cut a run off?** | Make that run again. |
+| **The agent failed, gave up or ran out of time?** | It is a failure. Do not run it again. |
+| **Already ran it?** | No need to run the agent again. If you saved no states, [carry out the actions you logged](#states-and-scenes) once more and record them then. |
 
 ## Samples
 
-A **sample** is `<task>-<run>`, e.g. `BananaInBowlTask-07`: one of RoboLab-120's 120 tasks by its class name, and a run from `00` to `09`. There are 1,200.
-
-- RoboLab asks for at least 10 runs of each task. The board shows 10; if you made more, submit the first 10.
-- RoboLab starts every run of a task from the same scene. The runs differ in what the model samples and in small differences of the simulation.
-- **Everything counts.** Submit the runs in the order you made them. Only a run that the simulator or a server cut off is made again.
-- **Not all runs yet?** Submit what you have, the same runs for every task (`00` first). The board says how many of the 1,200 samples were run, and you can add the others later under the same names.
+A **sample** is `<task>-<run>`, e.g. `BananaInBowlTask-07`: one of RoboLab-120's 120 tasks by its class name, and a run from `00` to `09`, in the order you made them. The runs of a task differ in what the model samples and in small differences of the simulation.
 
 [`example/robolab/`](../../example/robolab) has two real samples of PEAR-27B, one success and one failure, without their camera images. [`tasks.csv`](../../data/robolab/tasks.csv) lists the tasks.
 

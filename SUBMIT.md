@@ -4,15 +4,25 @@ Three steps: put your run in one folder, upload it to Hugging Face, open a pull 
 
 The full rollouts stay in your dataset, and the leaderboard site shows them. This repository only records which samples passed.
 
-This page is the same for every benchmark. Each benchmark's guide adds its samples, its own fields and how to record its 3D replays:
+This page is the same for every benchmark. Each benchmark's guide adds its samples, its own fields and how to record its 3D replays.
 
-| Benchmark | Samples | Guide |
-|---|---:|---|
-| LIBERO | 2,000 | [`submission/libero/SUBMIT.md`](submission/libero/SUBMIT.md) |
-| RoboDojo | 2,100 | [`submission/robodojo/SUBMIT.md`](submission/robodojo/SUBMIT.md) |
-| RoboLab-120 | 1,200 | [`submission/robolab/SUBMIT.md`](submission/robolab/SUBMIT.md) |
+## How much to run
 
-**Not run yet?** Read the guide first: the replays are best recorded while the agent runs, and for RoboDojo and RoboLab-120 they have to be.
+| | LIBERO | RoboDojo | RoboLab-120 |
+|---|---|---|---|
+| **Samples** | **2,000** | **2,100** | **1,200** |
+| | 40 tasks × 50 init states | 42 tasks × 50 layouts | 120 tasks × 10 runs |
+| **How often** | once per sample | once per sample | 10 runs of each task |
+| **Only a part of it?** | no, all 2,000 | no, all 2,100 | yes, to start with: from 1 run of all 120 tasks. Add the others later |
+| **A rollout crashed?** | it counts as a failure | up to two more tries, only if the simulator crashed | run that one again, only if the simulator or a server cut it off |
+| **Already ran it, without recorded states?** | no need to run it again: carry out the logged actions once more and record then | [ask us](https://github.com/Littleor/RUA-Leaderboards/issues) before you run it again | no need to run it again: carry out the logged actions once more and record then |
+| **Guide** | [LIBERO](submission/libero/SUBMIT.md#how-much-to-run) | [RoboDojo](submission/robodojo/SUBMIT.md#how-much-to-run) | [RoboLab-120](submission/robolab/SUBMIT.md#how-much-to-run) |
+
+- **Never the best of several tries.** Each sample is one rollout, and it counts however it ended. Do not run a failed sample again, and do not average over seeds.
+- **You can submit to one benchmark only.** Each has its own board.
+- **Recorded states** are what the 3D replay plays. If your run saved them as the guide says, nothing has to be run again.
+
+**Not run yet?** Read the guide first: it is easiest to record the replays while the agent runs. For RoboDojo there is no tested way to do it afterwards.
 
 **Using a coding agent?** Give it this line, with your benchmark and folder:
 
@@ -73,7 +83,7 @@ These fields are the same for every benchmark. The guides list the others and sh
 
 ### results.jsonl
 
-One line per sample, for every sample of the benchmark:
+One line per sample, for [every sample of your run](#how-much-to-run):
 
 ```json
 {"sample": "spatial-00-07", "success": true, "steps": 113, "turns": 9, "output_tokens": 6575, "end_reason": "success"}

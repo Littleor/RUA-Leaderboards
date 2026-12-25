@@ -80,7 +80,7 @@ Before comparing two agents:
 
 1,200 samples: 120 tasks × 10 runs. The average is over all samples, as RoboLab reports it; the site also shows the simple, moderate and complex tasks apart.
 
-**No results yet.** Online 3D replay is already fully supported for RoboLab-120. An agent with fewer than 10 runs of each task can be listed too: the board says how many of the 1,200 samples were run. [How to submit](submission/robolab/SUBMIT.md)
+**No results yet, open for submissions.** Online 3D replay is already fully supported for RoboLab-120. You can start with one run of each task, 120 samples, and add the others later: the board says how many of the 1,200 were run. [How to submit](submission/robolab/SUBMIT.md)
 
 ## Data
 
@@ -131,6 +131,14 @@ print(f"{100 * sum(results[s] for s in subset) / len(subset):.1f}% of {len(subse
 ## Submit
 
 Put your run in one folder, upload it to Hugging Face and [open a pull request](SUBMIT.md#3-open-a-pull-request) with the scores. We verify it, then add it here and to the site.
+
+| Benchmark | Samples to submit | Only a part of it? |
+|---|---|---|
+| [LIBERO](submission/libero/SUBMIT.md) | **2,000**: 40 tasks × 50 init states, once each | no |
+| [RoboDojo](submission/robodojo/SUBMIT.md) | **2,100**: 42 tasks × 50 layouts, once each | no |
+| [RoboLab-120](submission/robolab/SUBMIT.md) | **1,200**: 120 tasks × 10 runs | yes, from 1 run of each task; add the others later |
+
+Already ran it, or did a rollout crash? [How much to run](SUBMIT.md#how-much-to-run) says what has to be run again.
 
 | | |
 |---|---|
