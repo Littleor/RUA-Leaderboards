@@ -13,11 +13,12 @@ This page is the same for every benchmark. Each benchmark's guide adds its sampl
 | **Samples** | **2,000** | **2,100** | **1,200** |
 | | 40 tasks × 50 init states | 42 tasks × 50 layouts | 120 tasks × 10 runs |
 | **How often** | once per sample | once per sample | 10 runs of each task |
-| **Only a part of it?** | no, all 2,000 | no, all 2,100 | yes, to start with: from 1 run of all 120 tasks. Add the others later |
+| **Only a part of it?** | no, all 2,000 | no, all 2,100 | no, all 1,200 |
 | **A rollout crashed?** | it counts as a failure | up to two more tries, only if the simulator crashed | run that one again, only if the simulator or a server cut it off |
 | **Already ran it, without recorded states?** | no need to run it again: carry out the logged actions once more and record then | [ask us](https://github.com/Littleor/RUA-Leaderboards/issues) before you run it again | no need to run it again: carry out the logged actions once more and record then |
 | **Guide** | [LIBERO](submission/libero/SUBMIT.md#how-much-to-run) | [RoboDojo](submission/robodojo/SUBMIT.md#how-much-to-run) | [RoboLab-120](submission/robolab/SUBMIT.md#how-much-to-run) |
 
+- **Full runs only**, on every benchmark. `check.py` lists the samples that are missing, and prints `READY` only when none is.
 - **Never the best of several tries.** Each sample is one rollout, and it counts however it ended. Do not run a failed sample again, and do not average over seeds.
 - **You can submit to one benchmark only.** Each has its own board.
 - **Recorded states** are what the 3D replay plays. If your run saved them as the guide says, nothing has to be run again.

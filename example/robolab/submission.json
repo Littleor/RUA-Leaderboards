@@ -28,7 +28,7 @@
     "trained_on_eval_init_states": false,
     "budget": "260,096 tokens of context for the whole episode, no context management, no turn limit; RoboLab's own time limit for each task",
     "notes": [
-      "1 of 10 runs of each task so far; the others will be added.",
+      "A preview with 1 of the 10 runs of each task. A submission needs all 10.",
       "The states were recovered afterwards: every logged action was carried out again in the same version of RoboLab, and compared call by call with what the evaluation had logged.",
       "Simulated on NVIDIA A100 GPUs, which have no RT cores."
     ]

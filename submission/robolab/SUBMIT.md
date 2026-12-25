@@ -2,19 +2,19 @@
 
 [`SUBMIT.md`](../../SUBMIT.md) has the three steps and the files every benchmark shares. Read it first; this page adds what is particular to [RoboLab](https://research.nvidia.com/labs/srl/projects/robolab).
 
-**We need your runs.** Online 3D replay is already fully supported for RoboLab-120, and the board is open for submissions. Once your results are here, others can look them up, replay them and cite your paper.
+**We need your runs.** Online 3D replay is already fully supported for RoboLab-120. But our compute is limited: all we could run is a preview, one run of each task with PEAR-27B, so that you can see what the replays look like. Once your results are here, others can look them up, replay them and cite your paper.
 
 **Before you run,** add the [recorder](#states-and-scenes): `states/` and `scenes/` are recorded while the agent runs.
 
 ## How much to run
 
-**1,200 samples:** 120 tasks × 10 runs. You can start with fewer runs of each task.
+**All 1,200 samples:** 120 tasks × 10 runs.
 
 | | |
 |---|---|
 | **How often?** | 10 runs of each task: RoboLab asks for at least 10. If you made more, submit the first 10. |
-| **Only a part of it?** | Yes, to start with: from 1 run of each task (120 samples), with the same runs for all 120 tasks. The board says how many of the 1,200 samples were run. |
-| **Adding the other runs later?** | Only run what is missing. Name the new runs `01`, `02`, …, add them to the same dataset, raise `protocol.runs_per_task` and open a pull request with the new CSV. The runs you submitted stay as they are. |
+| **Only a part of it?** | No. `check.py` lists every sample that is missing. The 120 samples of PEAR-27B on the board are our preview, not a submission. |
+| **Fewer than 10 runs so far?** | Only run what is missing, and submit when all 10 are there. The runs you have stay valid if the agent and its settings are the same. |
 | **Is the sampling seed fixed?** | Use another one for each run. Every run of a task starts from the same scene, so with the same seed the runs can repeat each other. |
 | **The simulator or a server cut a run off?** | Make that run again. |
 | **The agent failed, gave up or ran out of time?** | It is a failure. Do not run it again. |
@@ -24,7 +24,7 @@
 
 A **sample** is `<task>-<run>`, e.g. `BananaInBowlTask-07`: one of RoboLab-120's 120 tasks by its class name, and a run from `00` to `09`, in the order you made them. The runs of a task differ in what the model samples and in small differences of the simulation.
 
-[`example/robolab/`](../../example/robolab) has two real samples of PEAR-27B, one success and one failure, without their camera images. [`tasks.csv`](../../data/robolab/tasks.csv) lists the tasks.
+[`example/robolab/`](../../example/robolab) has two real samples of PEAR-27B from our preview, one success and one failure, without their camera images. [`tasks.csv`](../../data/robolab/tasks.csv) lists the tasks.
 
 ## submission.json
 
@@ -32,7 +32,7 @@ Besides the [shared fields](../../SUBMIT.md#submissionjson):
 
 | Field | |
 |---|---|
-| `protocol.runs_per_task` | how many runs of each task you submit, `10` for a full run |
+| `protocol.runs_per_task` | `10` |
 | `protocol.instruction_type` | `"default"`, RoboLab's own wording. `"vague"` and `"specific"` are other experiments: they do not go on this board |
 | `protocol.trained_on_eval_init_states` | `true` if training used RoboLab-120's scenes, else `false` |
 | `software` | the commit of `robolab`, and the versions of `isaac_sim` and `isaac_lab` |

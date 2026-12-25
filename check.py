@@ -204,12 +204,9 @@ def check_runs(protocol):
     runs = protocol.get("runs_per_task")
     if runs in (None, "", {}):
         return RUNS  # reported as missing already
-    if not is_step(runs) or not 1 <= runs <= RUNS:
-        errors[f"submission.json: protocol.runs_per_task must be from 1 to {RUNS}"].append(repr(runs))
-        return RUNS
-    if runs < RUNS:
-        warnings[f"part of the benchmark: the board says that {runs * len(DIFFICULTY):,} of {RUNS * len(DIFFICULTY):,} samples were run"].append(f"{runs} of {RUNS} runs of each task")
-    return runs
+    if runs != RUNS:
+        errors[f"submission.json: protocol.runs_per_task must be {RUNS}. A submission has all {RUNS * len(DIFFICULTY):,} samples"].append(repr(runs))
+    return RUNS
 
 
 def robodojo_samples(replaced):
