@@ -39,6 +39,7 @@
 
 ## News
 
+- **2026-12-25:** Added [Datum-4B-SFT](https://github.com/Littleor/RUA-Leaderboards/pull/8) (74.3%) and [Datum-4B-RL](https://github.com/Littleor/RUA-Leaderboards/pull/9) (80.6%) on [LIBERO](#libero), each with 2,000 3D replays.
 - **2026-12-25:** Added [PyRUA-Coder-1.0](https://github.com/Littleor/RUA-Leaderboards/pull/7) on [RoboDojo](#robodojo).
 - **2026-12-25:** Added [SPAR-9B-RL-RoboDojo](https://arxiv.org/abs/2612.22941), the first full run on [RoboDojo](#robodojo): all 2,100 samples, each with its 3D replay.
 - **2026-12-25:** 3D replay now supports [RoboLab-120](#robolab-120). Our compute only reached for a preview, 120 of its 1,200 samples run by PEAR-27B, so it is **open for submissions**: [send us your full run](submission/robolab/SUBMIT.md)!
