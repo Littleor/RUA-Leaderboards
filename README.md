@@ -26,6 +26,7 @@
 
 ## News
 
+- **2026-12-25:** 3D replay now supports [RoboLab-120](#robolab-120). Our compute only reached for a preview, 120 of its 1,200 samples run by PEAR-27B, so it is **open for submissions**: [send us your full run](submission/robolab/SUBMIT.md)!
 - **2026-12-24:** Added [SmolRUA-VL-2B-SFT and SmolRUA-Omni-2B-SFT](https://github.com/Littleor/RUA-Leaderboards/pull/3), and [PEAR-Go-27B](https://github.com/Littleor/RUA-Leaderboards/pull/4).
 - **2026-12-24:** 3D replay now supports [RoboDojo](#robodojo). We still have no results for it, so it is **open for submissions**: [send us yours](submission/robodojo/SUBMIT.md), so that others can look them up and cite your paper!
 - **2026-12-24:** Added [SPAR-9B-RL-LIBERO-Fast](https://github.com/Littleor/RUA-Leaderboards/pull/1) and [PyRUA-Coder-1.0](https://github.com/Littleor/RUA-Leaderboards/pull/2), the first results submitted as pull requests.
