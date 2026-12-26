@@ -245,5 +245,16 @@
     },
     "notes": "SFT used independently generated training layouts, filtered against the evaluation starts. Online RL sampled from the standard LIBERO evaluation starts. The model saw two RGB views and the robot state each turn. Following the PEAR evaluation code, the two instructions with left/right terms were adjusted to match the rotated camera views. The simulator was seeded with 7, with 10 settling steps excluded. Images were not retained. States are reconstructed from logged low-level actions.",
     "training": {"sft": true, "rl": true}
+  },
+  {
+    "id": "rehearse-4b",
+    "name": "Rehearse-4B",
+    "params": "4B",
+    "interface": "json",
+    "links": {
+      "model": "https://huggingface.co/zcheng256/Rehearse-4B-LIBERO",
+      "dataset": "https://huggingface.co/datasets/zcheng256/rehearse-4b-libero-eval-results"
+    },
+    "notes": "All 2,000 outcomes come from the same evaluation run. Camera frames were not archived. States were recorded by replaying logged low-level actions on the original machine."
   }
 ]
