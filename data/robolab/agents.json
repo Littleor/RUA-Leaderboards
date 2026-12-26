@@ -1,1 +1,21 @@
-[]
+[
+  {
+    "id": "pyrua-coder-1-0",
+    "name": "PyRUA-Coder-1.0",
+    "params": "27B",
+    "interface": "code",
+    "training": {
+      "sft": true,
+      "rl": true
+    },
+    "description": "Qwen3.8-27B Code-as-Action agent using Residual Contextual Reasoning (RCR) inline comments in Python cells against a unified Robot API.",
+    "notes": "Native PyRUA-Coder 1.0 harness (DAGroup-PKU/PyRUA-Lean Coder branch, robot robolab_xpl, episode_end: evaluator): Python cells against a unified Robot API using RoboLab's DROID left over-shoulder and wrist cameras with RGB and rendered depth (unused cameras disabled), camera intrinsics/extrinsics, continuous Robotiq finger joint target in [0, pi/4], and SAM3 segmentation; thinking off, temperature 0.6, top_p 0.95, top_k 20, per-run sampling seeds 0-9; RoboLab's native termination terms, subtask scoring, and per-task time limits unmodified. Simulated on NVIDIA B30Z GPUs (no RT cores). Zero-shot: zero RoboLab training data.",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.17172",
+      "project_page": "https://dagroup-pku.github.io/PyRUA-Lean/coder/",
+      "code": "https://github.com/DAGroup-PKU/PyRUA-Lean/tree/Coder",
+      "model": "https://pyrua-coder-api.pku-dagroup.com/",
+      "dataset": "https://huggingface.co/datasets/DAGroup-PKU/PyRUA-Coder-1.0-robolab-eval-results"
+    }
+  }
+]
