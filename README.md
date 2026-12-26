@@ -39,14 +39,14 @@
 
 ## News
 
-- **2026-12-25:** Added [Datum-4B-SFT](https://github.com/Littleor/RUA-Leaderboards/pull/8) (74.3%) and [Datum-4B-RL](https://github.com/Littleor/RUA-Leaderboards/pull/9) (80.6%) on [LIBERO](#libero), each with 2,000 3D replays.
-- **2026-12-25:** Added [PyRUA-Coder-1.0](https://github.com/Littleor/RUA-Leaderboards/pull/7) on [RoboDojo](#robodojo).
-- **2026-12-25:** Added [SPAR-9B-RL-RoboDojo](https://arxiv.org/abs/2612.22941), the first full run on [RoboDojo](#robodojo): all 2,100 samples, each with its 3D replay.
-- **2026-12-25:** 3D replay now supports [RoboLab-120](#robolab-120). Our compute only reached for a preview, 120 of its 1,200 samples run by PEAR-27B, so it is **open for submissions**: [send us your full run](submission/robolab/SUBMIT.md)!
-- **2026-12-24:** Added [SmolRUA-VL-2B-SFT and SmolRUA-Omni-2B-SFT](https://github.com/Littleor/RUA-Leaderboards/pull/3), and [PEAR-Go-27B](https://github.com/Littleor/RUA-Leaderboards/pull/4).
-- **2026-12-24:** 3D replay now supports [RoboDojo](#robodojo). We still have no results for it, so it is **open for submissions**: [send us yours](submission/robodojo/SUBMIT.md), so that others can look them up and cite your paper!
-- **2026-12-24:** Added [SPAR-9B-RL-LIBERO-Fast](https://github.com/Littleor/RUA-Leaderboards/pull/1) and [PyRUA-Coder-1.0](https://github.com/Littleor/RUA-Leaderboards/pull/2), the first results submitted as pull requests.
-- **2026-12-23:** Released the [website](https://littleor.github.io/RUA-Leaderboards/) with the first results on [LIBERO](#libero).
+- **2026-12-27 · [RoboLab-120](#robolab-120):** Added [PyRUA-Coder-1.0](https://github.com/Littleor/RUA-Leaderboards/pull/11) (**64.3%**), the first full run on RoboLab-120 (1,200 samples with 3D replays).
+- **2026-12-26 · [LIBERO](#libero):** Added [Rehearse-4B](https://github.com/Littleor/RUA-Leaderboards/pull/10) (**87.2%**, 2,000 3D replays).
+- **2026-12-25 · [LIBERO](#libero):** Added [Datum-4B-RL](https://github.com/Littleor/RUA-Leaderboards/pull/9) (**80.6%**) and [Datum-4B-SFT](https://github.com/Littleor/RUA-Leaderboards/pull/8) (**74.3%**).
+- **2026-12-25 · [RoboDojo](#robodojo):** Added the first full runs — [SPAR-9B-RL-RoboDojo](https://arxiv.org/abs/2612.22941) (**13.7%**) and [PyRUA-Coder-1.0](https://github.com/Littleor/RUA-Leaderboards/pull/7) (**33.3%**).
+- **2026-12-25 · [RoboLab-120](#robolab-120):** Added 3D replay support and opened submissions (with a 120-sample preview by PEAR-27B).
+- **2026-12-24 · [LIBERO](#libero):** Added community submissions [SPAR-9B-RL-LIBERO-Fast](https://github.com/Littleor/RUA-Leaderboards/pull/1) (**98.9%**), [PyRUA-Coder-1.0](https://github.com/Littleor/RUA-Leaderboards/pull/2) (**89.8%**), [SmolRUA-VL-2B-SFT](https://github.com/Littleor/RUA-Leaderboards/pull/3) (**89.6%**), [SmolRUA-Omni-2B-SFT](https://github.com/Littleor/RUA-Leaderboards/pull/3) (**84.8%**), and [PEAR-Go-27B](https://github.com/Littleor/RUA-Leaderboards/pull/4) (**76.5%**).
+- **2026-12-24 · [RoboDojo](#robodojo):** Added 3D replay support and opened submissions.
+- **2026-12-23 · [LIBERO](#libero):** Released the [website](https://littleor.github.io/RUA-Leaderboards/) with the initial LIBERO leaderboard and 3D replays.
 
 Every agent added has its own entry on the [News page](https://littleor.github.io/RUA-Leaderboards/news/).
 
@@ -107,9 +107,17 @@ Success rate (%) over 2,100 samples: 42 tasks × 50 layouts, in five dimensions.
 
 ### RoboLab-120
 
-1,200 samples: 120 tasks × 10 runs. The average is over all samples, as RoboLab reports it; the site also shows the simple, moderate and complex tasks apart.
+Success rate (%) over 1,200 samples: 120 tasks × 10 runs, across three difficulty levels. The average is over all samples, as RoboLab reports it.
 
-**No full run yet, open for submissions.** Our compute is limited, so we cannot evaluate every agent ourselves: so far the site has a preview, 120 of the 1,200 samples run by PEAR-27B. [Submit your results](submission/robolab/SUBMIT.md), and everyone can easily look them up and cite them.
+<!-- robolab-scores:start (generated, do not edit by hand) -->
+
+| Agent | Params | Interface | Average | Simple | Moderate | Complex | Samples |
+| --- | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [PyRUA-Coder-1.0](https://arxiv.org/abs/2612.17172) | 27B | Code | **64.3** | 71.4 | 54.9 | 58.8 | [csv](data/robolab/results/pyrua-coder-1-0.csv) |
+
+<!-- robolab-scores:end -->
+
+**Open for submissions.** Our compute is limited, so we cannot evaluate every agent ourselves (the site also shows a 120-sample preview by PEAR-27B). [Submit your results](submission/robolab/SUBMIT.md), and everyone can easily look them up and cite them.
 
 ## Data
 
