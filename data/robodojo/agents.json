@@ -35,5 +35,24 @@
       "model": "https://pyrua-coder-api.pku-dagroup.com/",
       "dataset": "https://huggingface.co/datasets/DAGroup-PKU/PyRUA-Coder-1.0-robodojo"
     }
+  },
+  {
+    "id": "nativerua-9b",
+    "name": "Native-RUA-9B",
+    "params": "9B",
+    "interface": "code",
+    "training": {
+      "sft": true,
+      "rl": false
+    },
+    "description": "Qwen3.5-9B Pure-RGB code-as-action robot-use agent executing persistent Python cells with native 640x480 visual grids and calibrated bimanual geometry.",
+    "notes": "Native-RUA harness (commit f312c495), RoboDojo commit c178b386, Isaac Sim 5.1.0 on RTX 5090 GPUs (with RT cores): Pure-RGB 640x480 (head, left_wrist, right_wrist; min_pixels=65536, max_pixels=327680) plus robot proprioception; no depth, segmentation, skills, or privileged signals; task-agnostic system prompt + verbatim official Detail Description only. Temperature 0.0, at most 80 model replies, 24,576 generated tokens/turn, 65,536 context window, and 1,800 s wall-clock per rollout. Trained exclusively on Train_Layout (groups >= 100), strictly disjoint from all Eval_Layout evaluation layouts (0% overlap); 11 official unstable layouts replaced from verified spares. Full traces, USD scenes, PhysX states, and camera images are in the linked dataset.",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.28879",
+      "project_page": "https://wzdthu.github.io/NativeRUA/",
+      "code": "https://github.com/WZDTHU/NativeRUA",
+      "model": "https://huggingface.co/Good-Fellow/NativeRUA-9B-RoboDojo",
+      "dataset": "https://huggingface.co/datasets/Good-Fellow/nativerua-9b-robodojo-eval-results"
+    }
   }
 ]
