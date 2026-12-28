@@ -256,5 +256,21 @@
       "dataset": "https://huggingface.co/datasets/zcheng256/rehearse-4b-libero-eval-results"
     },
     "notes": "All 2,000 outcomes come from the same evaluation run. Camera frames were not archived. States were recorded by replaying logged low-level actions on the original machine."
+  },
+  {
+    "id": "nativerua-9b",
+    "name": "Native-RUA-9B",
+    "params": "9B",
+    "interface": "code",
+    "training": {"sft": true, "rl": true},
+    "description": "Qwen3.5-9B Pure-RGB code-as-action robot-use agent executing persistent Python cells with 2D coordinate grids and calibrated multi-view geometry.",
+    "notes": "Native-RUA harness (commit f312c495): Pure-RGB 256x256 agentview and wrist camera images plus robot proprioception; no depth, segmentation, or privileged object poses. Temperature 1.0, at most 60 model replies, 9,216 generated tokens/turn, 32,768 context window, and 900 s wall-clock per rollout; 10 settling steps excluded from the step budget (220/280/300/520). Following the paper split, init states 10-45 were used during training (95.07%, 1,369/1,440), 46-49 for validation (93.75%, 150/160), and 0-9 are strictly held-out unseen init states (94.00%, 376/400). Full traces, states, and camera images are in the linked dataset.",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.28879",
+      "project_page": "https://wzdthu.github.io/NativeRUA/",
+      "code": "https://github.com/WZDTHU/NativeRUA",
+      "model": "https://huggingface.co/Good-Fellow/NativeRUA-9B-Libero",
+      "dataset": "https://huggingface.co/datasets/Good-Fellow/nativerua-9b-libero-eval-results"
+    }
   }
 ]
