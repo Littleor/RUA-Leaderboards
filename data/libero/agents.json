@@ -272,5 +272,22 @@
       "model": "https://huggingface.co/Good-Fellow/NativeRUA-9B-Libero",
       "dataset": "https://huggingface.co/datasets/Good-Fellow/nativerua-9b-libero-eval-results"
     }
+  },
+  {
+    "id": "pocketrua-2b",
+    "name": "PocketRUA-2B",
+    "params": "2B",
+    "interface": "code",
+    "training": {
+      "sft": true,
+      "rl": true
+    },
+    "description": "Qwen3.5-2B code-as-action agent (PocketRUA-2B WT-5 Recipe-B RL step 50) writing Python cells against the Fast-RUA rua_harness robot API with a shared SAM3 perception server.",
+    "notes": "Two-stage post-training (multi-embodiment reasoning SFT on LIBERO-PRO seeds 0-9 + suite-balanced KL-anchored RL on standard LIBERO init states 0-39). Init states 40-49 (400 episodes) are strictly held-out unseen test states. Uses Fast-RUA Python harness with shared SAM3 perception server. ModelScope mirror: https://www.modelscope.cn/models/derekShi/PocketRUA-2B",
+    "links": {
+      "code": "https://github.com/derekshiii/PocketRUA",
+      "model": "https://huggingface.co/Derekshiii/PocketRUA-2B",
+      "dataset": "https://huggingface.co/datasets/Derekshiii/pocketrua-2b-libero-eval-results"
+    }
   }
 ]
