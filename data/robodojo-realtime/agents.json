@@ -16,5 +16,24 @@
       "code": "https://github.com/manyuan97/spar",
       "model": "https://huggingface.co/manyuan97/SPAR-9B-RL-RoboDojo"
     }
+  },
+  {
+    "id": "nativerua-9b",
+    "name": "Native-RUA-9B",
+    "params": "9B",
+    "interface": "code",
+    "training": {
+      "sft": true,
+      "rl": false
+    },
+    "description": "Qwen3.5-9B Pure-RGB code-as-action robot-use agent executing persistent Python cells with native 640x480 visual grids and calibrated bimanual geometry.",
+    "notes": "Native-RUA harness (commit ce5d24ef), RoboDojo commit c178b386, Isaac Sim 5.1.0 on NVIDIA RTX 5090 GPUs (with RT cores): Pure-RGB 640x480 (head, left_wrist, right_wrist; min_pixels=65536, max_pixels=327680) plus robot proprioception; no depth, segmentation, skills, or privileged signals; task-agnostic system prompt + verbatim official Detail Description only. Identical frozen NativeRUA-9B-RoboDojo weights (trained exclusively on Train_Layout groups >= 100, 0% Eval_Layout overlap, zero real-time fine-tuning); accelerated purely at inference time with vLLM FP8 + grafted official Qwen3.5-9B MTP-3 lossless speculative decoding + async scheduling + universal system-prompt prefix caching. The world advances at 25 Hz while the agent thinks: 0.81 s a turn (median), 33.8 s a sample (median). Timed on 4 x NVIDIA RTX 5090 32GB (TP=4), one rollout at a time; 6 official unstable layouts replaced from verified spares. Full traces with waits, USD scenes, PhysX states with waiting masks, and camera images are in the linked dataset.",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.28879",
+      "project_page": "https://wzdthu.github.io/NativeRUA/",
+      "code": "https://github.com/WZDTHU/NativeRUA",
+      "model": "https://huggingface.co/Good-Fellow/NativeRUA-9B-RoboDojo",
+      "dataset": "https://huggingface.co/datasets/Good-Fellow/nativerua-9b-robodojo-realtime-eval-results"
+    }
   }
 ]
