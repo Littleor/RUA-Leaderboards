@@ -248,12 +248,19 @@
   },
   {
     "id": "rehearse-4b",
-    "name": "Rehearse-4B",
+    "name": "RunUp-4B",
     "params": "4B",
     "interface": "json",
+    "training": {
+      "sft": true,
+      "rl": false
+    },
+    "description": "RunUp-4B reaches 87.15% on LIBERO with 10.69 A100 GPU-hours of supervised post-training, combining language and visual mid-training with curriculum SFT. It predicts end-effector actions directly with thinking disabled.",
     "links": {
-      "model": "https://huggingface.co/zcheng256/Rehearse-4B-LIBERO",
-      "dataset": "https://huggingface.co/datasets/zcheng256/rehearse-4b-libero-eval-results"
+      "project_page": "https://zhlwavelab.com/blogs/rua-runup/index.html",
+      "code": "https://github.com/JayCheng113/RUA-RunUp",
+      "model": "https://huggingface.co/zcheng256/RunUp-4B",
+      "dataset": "https://huggingface.co/datasets/zcheng256/runup-4b-libero-eval-results"
     },
     "notes": "All 2,000 outcomes come from the same evaluation run. Camera frames were not archived. States were recorded by replaying logged low-level actions on the original machine."
   },
