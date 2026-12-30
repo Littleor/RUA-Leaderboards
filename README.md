@@ -45,7 +45,7 @@
 
 - **2026-12-28 · [RoboDojo Real-time](#robodojo-real-time):** Added a board on which the world goes on while the agent thinks, with 3D replays that show it, and opened submissions. First full run: [SPAR-9B-RL-RoboDojo](https://arxiv.org/abs/2612.22941) (**0.4%**).
 - **2026-12-27 · [RoboLab-120](#robolab-120):** Added [PyRUA-Coder-1.0](https://github.com/Littleor/RUA-Leaderboards/pull/11) (**64.3%**), the first full run on RoboLab-120 (1,200 samples with 3D replays).
-- **2026-12-26 · [LIBERO](#libero):** Added [Rehearse-4B](https://github.com/Littleor/RUA-Leaderboards/pull/10) (**87.2%**, 2,000 3D replays).
+- **2026-12-26 · [LIBERO](#libero):** Added [RunUp-4B](https://github.com/Littleor/RUA-Leaderboards/pull/10) (**87.2%**, 2,000 3D replays).
 - **2026-12-25 · [LIBERO](#libero):** Added [Datum-4B-RL](https://github.com/Littleor/RUA-Leaderboards/pull/9) (**80.6%**) and [Datum-4B-SFT](https://github.com/Littleor/RUA-Leaderboards/pull/8) (**74.3%**).
 - **2026-12-25 · [RoboDojo](#robodojo):** Added the first full runs — [SPAR-9B-RL-RoboDojo](https://arxiv.org/abs/2612.22941) (**13.7%**) and [PyRUA-Coder-1.0](https://github.com/Littleor/RUA-Leaderboards/pull/7) (**33.3%**).
 - **2026-12-25 · [RoboLab-120](#robolab-120):** Added 3D replay support and opened submissions (with a 120-sample preview by PEAR-27B).
@@ -71,7 +71,7 @@ Success rate (%) over 2,000 samples: 4 suites × 10 tasks × 50 initial states.
 | [Native-RUA-9B](https://arxiv.org/abs/2612.28879) | 9B | Code | **94.8** | 95.2 | 99.6 | 95.4 | 88.8 | [csv](data/libero/results/nativerua-9b.csv) |
 | [PyRUA-Coder-1.0](https://arxiv.org/abs/2612.17172) | 27B | Code | **89.8** | 89.0 | 99.8 | 82.8 | 87.6 | [csv](data/libero/results/pyrua-coder-1-0.csv) |
 | [SmolRUA-VL-2B-SFT](https://huggingface.co/OpenPhysLab/SmolRUA-VL-2B-SFT) | 2B | JSON | **89.6** | 97.6 | 99.4 | 97.8 | 63.4 | [csv](data/libero/results/smolrua-vl-2b-sft.csv) |
-| [Rehearse-4B](https://huggingface.co/zcheng256/Rehearse-4B-LIBERO) | 4B | JSON | **87.2** | 88.8 | 98.8 | 86.8 | 74.2 | [csv](data/libero/results/rehearse-4b.csv) |
+| [RunUp-4B](https://zhlwavelab.com/blogs/rua-runup/index.html) | 4B | JSON | **87.2** | 88.8 | 98.8 | 86.8 | 74.2 | [csv](data/libero/results/rehearse-4b.csv) |
 | [SmolRUA-Omni-2B-SFT](https://huggingface.co/OpenPhysLab/SmolRUA-Omni-2B-SFT) | 2B | JSON | **84.8** | 85.2 | 97.4 | 94.2 | 62.2 | [csv](data/libero/results/smolrua-omni-2b-sft.csv) |
 | [Datum-4B-RL](https://arxiv.org/abs/2612.35146) | 4B | JSON | **80.6** | 89.0 | 99.4 | 78.6 | 55.4 | [csv](data/libero/results/datum-4b-rl.csv) |
 | [PocketRUA-2B](https://huggingface.co/Derekshiii/PocketRUA-2B) | 2B | Code | **77.0** | 90.4 | 88.0 | 81.8 | 47.8 | [csv](data/libero/results/pocketrua-2b.csv) |
