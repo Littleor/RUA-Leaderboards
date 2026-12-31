@@ -74,6 +74,7 @@ Success rate (%) over 2,000 samples: 4 suites × 10 tasks × 50 initial states.
 | [Fast-RUA-27B-RL](https://arxiv.org/abs/2612.06021) | 27B | Code | **89.0** | 89.2 | 100.0 | 89.6 | 77.0 | [csv](data/libero/results/fast-rua-27b-rl.csv) |
 | [RunUp-4B](https://zhlwavelab.com/blogs/rua-runup/index.html) | 4B | JSON | **87.2** | 88.8 | 98.8 | 86.8 | 74.2 | [csv](data/libero/results/rehearse-4b.csv) |
 | [SmolRUA-Omni-2B-SFT](https://huggingface.co/OpenPhysLab/SmolRUA-Omni-2B-SFT) | 2B | JSON | **84.8** | 85.2 | 97.4 | 94.2 | 62.2 | [csv](data/libero/results/smolrua-omni-2b-sft.csv) |
+| [PocketRUA-4B](https://huggingface.co/Derekshiii/PocketRUA-4B) | 4B | Code | **83.9** | 91.4 | 97.6 | 84.0 | 62.4 | [csv](data/libero/results/pocketrua-4b.csv) |
 | [Datum-4B-RL](https://arxiv.org/abs/2612.35146) | 4B | JSON | **80.6** | 89.0 | 99.4 | 78.6 | 55.4 | [csv](data/libero/results/datum-4b-rl.csv) |
 | [PocketRUA-2B](https://huggingface.co/Derekshiii/PocketRUA-2B) | 2B | Code | **77.0** | 90.4 | 88.0 | 81.8 | 47.8 | [csv](data/libero/results/pocketrua-2b.csv) |
 | [PEAR-Go-27B](https://arxiv.org/abs/2612.29072) | 27B | JSON | **76.5** | 80.0 | 98.2 | 75.8 | 52.0 | [csv](data/libero/results/pear-go-27b.csv) |
