@@ -351,5 +351,22 @@
       "dataset": "https://huggingface.co/datasets/0o0yrl/fast-rua-27b-sft-libero-eval-results"
     },
     "notes": "The paper describes demonstration collection on LIBERO-PRO. We treat these perturbed tasks as distinct from the standard LIBERO evaluation. Uses SAM3 and depth."
+  },
+  {
+    "id": "pocketrua-4b",
+    "name": "PocketRUA-4B",
+    "params": "4B",
+    "interface": "code",
+    "training": {
+      "sft": true,
+      "rl": true
+    },
+    "description": "Qwen3.5-4B code-as-action agent (PocketRUA-4B WT-9 Recipe-B RL step 50) writing Python cells against the Fast-RUA rua_harness robot API with a shared SAM3 perception server.",
+    "notes": "Two-stage post-training (multi-embodiment reasoning SFT on LIBERO-PRO seeds 0-9 + suite-balanced KL-anchored RL on standard LIBERO init states 0-39 with StreamedAdamW(bf16) and bf16 ref). Init states 40-49 (400 episodes) are strictly held-out unseen test states. Uses Fast-RUA Python harness with shared SAM3 perception server. ModelScope mirror: https://www.modelscope.cn/models/derekShi/PocketRUA-4B",
+    "links": {
+      "code": "https://github.com/derekshiii/PocketRUA",
+      "model": "https://huggingface.co/Derekshiii/PocketRUA-4B",
+      "dataset": "https://huggingface.co/datasets/Derekshiii/pocketrua-4b-libero-eval-results"
+    }
   }
 ]
