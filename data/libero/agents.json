@@ -313,5 +313,43 @@
       "model": "https://huggingface.co/Derekshiii/PocketRUA-0.8B",
       "dataset": "https://huggingface.co/datasets/Derekshiii/pocketrua-0-8b-libero-eval-results"
     }
+  },
+  {
+    "id": "fast-rua-27b-rl",
+    "name": "Fast-RUA-27B-RL",
+    "params": "27B",
+    "interface": "code",
+    "training": {
+      "sft": true,
+      "rl": true
+    },
+    "description": "Writes Python cells that use the Fast-RUA robot API for perception and manipulation.",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.06021",
+      "project_page": "https://roboterax.github.io/Fast-RUA/",
+      "code": "https://github.com/roboterax/Fast-RUA",
+      "model": "https://huggingface.co/Haodong082399/Fast-RUA-27B-RL",
+      "dataset": "https://huggingface.co/datasets/0o0yrl/fast-rua-27b-rl-libero-eval-results"
+    },
+    "notes": "The published RL training configuration includes all 40 LIBERO tasks and trial IDs 0–49. Training overlaps with the evaluation initial states. Uses SAM3 and depth."
+  },
+  {
+    "id": "fast-rua-27b-sft",
+    "name": "Fast-RUA-27B-SFT",
+    "params": "27B",
+    "interface": "code",
+    "training": {
+      "sft": true,
+      "rl": false
+    },
+    "description": "Writes Python cells that use the Fast-RUA robot API for perception and manipulation.",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.06021",
+      "project_page": "https://roboterax.github.io/Fast-RUA/",
+      "code": "https://github.com/roboterax/Fast-RUA",
+      "model": "https://huggingface.co/Haodong082399/Fast-RUA-27B-SFT",
+      "dataset": "https://huggingface.co/datasets/0o0yrl/fast-rua-27b-sft-libero-eval-results"
+    },
+    "notes": "The paper describes demonstration collection on LIBERO-PRO. We treat these perturbed tasks as distinct from the standard LIBERO evaluation. Uses SAM3 and depth."
   }
 ]
