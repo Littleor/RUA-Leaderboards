@@ -71,11 +71,13 @@ Success rate (%) over 2,000 samples: 4 suites × 10 tasks × 50 initial states.
 | [Native-RUA-9B](https://arxiv.org/abs/2612.28879) | 9B | Code | **94.8** | 95.2 | 99.6 | 95.4 | 88.8 | [csv](data/libero/results/nativerua-9b.csv) |
 | [PyRUA-Coder-1.0](https://arxiv.org/abs/2612.17172) | 27B | Code | **89.8** | 89.0 | 99.8 | 82.8 | 87.6 | [csv](data/libero/results/pyrua-coder-1-0.csv) |
 | [SmolRUA-VL-2B-SFT](https://huggingface.co/OpenPhysLab/SmolRUA-VL-2B-SFT) | 2B | JSON | **89.6** | 97.6 | 99.4 | 97.8 | 63.4 | [csv](data/libero/results/smolrua-vl-2b-sft.csv) |
+| [Fast-RUA-27B-RL](https://arxiv.org/abs/2612.06021) | 27B | Code | **89.0** | 89.2 | 100.0 | 89.6 | 77.0 | [csv](data/libero/results/fast-rua-27b-rl.csv) |
 | [RunUp-4B](https://zhlwavelab.com/blogs/rua-runup/index.html) | 4B | JSON | **87.2** | 88.8 | 98.8 | 86.8 | 74.2 | [csv](data/libero/results/rehearse-4b.csv) |
 | [SmolRUA-Omni-2B-SFT](https://huggingface.co/OpenPhysLab/SmolRUA-Omni-2B-SFT) | 2B | JSON | **84.8** | 85.2 | 97.4 | 94.2 | 62.2 | [csv](data/libero/results/smolrua-omni-2b-sft.csv) |
 | [Datum-4B-RL](https://arxiv.org/abs/2612.35146) | 4B | JSON | **80.6** | 89.0 | 99.4 | 78.6 | 55.4 | [csv](data/libero/results/datum-4b-rl.csv) |
 | [PocketRUA-2B](https://huggingface.co/Derekshiii/PocketRUA-2B) | 2B | Code | **77.0** | 90.4 | 88.0 | 81.8 | 47.8 | [csv](data/libero/results/pocketrua-2b.csv) |
 | [PEAR-Go-27B](https://arxiv.org/abs/2612.29072) | 27B | JSON | **76.5** | 80.0 | 98.2 | 75.8 | 52.0 | [csv](data/libero/results/pear-go-27b.csv) |
+| [Fast-RUA-27B-SFT](https://arxiv.org/abs/2612.06021) | 27B | Code | **75.8** | 76.0 | 89.0 | 78.2 | 60.0 | [csv](data/libero/results/fast-rua-27b-sft.csv) |
 | [TurboRUA-RL](https://arxiv.org/abs/2612.21840) | 4B | JSON | **74.7** | 86.0 | 95.4 | 66.0 | 51.2 | [csv](data/libero/results/turborua-4b-rl.csv) |
 | [PEAR-27B](https://arxiv.org/abs/2611.18562) [^paper] | 27B | JSON | **74.4** | 85.8 | 97.0 | 61.4 | 53.2 | – |
 | [TinyAstral-4B](https://arxiv.org/abs/2610.41216) | 4B | JSON | **74.3** | 81.2 | 95.2 | 74.2 | 46.4 | [csv](data/libero/results/tinyastral-4b.csv) |
