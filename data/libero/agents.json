@@ -194,10 +194,12 @@
     "training": {"sft": true, "rl": false},
     "description": "A supervised fine-tuned robot-use agent with one structured action per turn.",
     "links": {
+      "project_page": "https://openphyslab.github.io/SmolRUA/",
+      "code": "https://github.com/OpenPhysLab/SmolRUA",
       "model": "https://huggingface.co/OpenPhysLab/SmolRUA-VL-2B-SFT",
-      "dataset": "https://huggingface.co/datasets/OpenPhysLab/SmolRUA-VL-2B-SFT-LIBERO"
+      "dataset": "https://huggingface.co/datasets/OpenPhysLab/SmolRUA-VL-2B-SFT-LIBERO-eval-results"
     },
-    "notes": "Final SFT step 85157. The standard-LIBERO training manifest includes 1774/2000 evaluation initial states. Uses 512x512 agentview and wrist RGB, robot state and the full episode history. The model outputs one fenced JSON action per turn, with a fixed assistant prefix supplied by the harness. Ten settling steps are excluded from the control budget. Backend: Transformers with incremental KV reuse with up to 6 active episodes per GPU. Simulator seed: 7. The 2,000-sample evaluation was sharded across two machines running the same final checkpoint and evaluation protocol."
+    "notes": "Supplemented SFT run at step 45,456. Training covered 1,987 of 2,000 evaluation initial states. Uses 512x512 agentview and wrist RGB, robot state and the full episode history. The model outputs one fenced JSON action per turn, with a fixed assistant prefix supplied by the harness. Ten settling steps are excluded from the control budget. Backend: Transformers with incremental KV reuse with up to 6 active episodes per GPU. Simulator seed: 7."
   },
   {
     "id": "datum-4b-sft",
